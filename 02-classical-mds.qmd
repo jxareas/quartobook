@@ -1,0 +1,270 @@
+# Principal coordinates analysis (PCoA) {#sec-classical-mds}
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+Principal coordinates analysis (PCoA), also known as classical multidimensional scaling or classical MDS, takes $f$ in @eq-mds-goal to be the identity and asks for points whose Euclidean distances equal the dissimilarities. When such points exist, an eigendecomposition finds them in one step [@torgerson1952multidimensional].
+
+The name principal coordinates comes from @gower1966distance, who showed that the method applied to the distances between the rows of a data matrix gives the same answer as principal component analysis (@sec-principal-coordinates).
+
+## Classical multidimensional scaling {#sec-classical-scaling}
+
+Distances alone do not fix an origin, so the method first centres the problem. The centring matrix
+
+$$
+\mathbf{H} = \mathbf{I}_n - \frac{1}{n}\mathbf{1}\mathbf{1}^\top =
+\begin{pmatrix}
+1 - \frac{1}{n} & -\frac{1}{n} & \cdots & -\frac{1}{n} \\
+-\frac{1}{n} & 1 - \frac{1}{n} & \cdots & -\frac{1}{n} \\
+\vdots & \vdots & \ddots & \vdots \\
+-\frac{1}{n} & -\frac{1}{n} & \cdots & 1 - \frac{1}{n}
+\end{pmatrix}
+$$ {#eq-centring-matrix}
+
+subtracts the mean from every column it multiplies.
+
+Applying it on both sides of the matrix of halved squared dissimilarities gives the double-centred matrix
+
+$$
+\begin{aligned}
+\mathbf{B} &= \mathbf{H}\mathbf{A}\mathbf{H}, \qquad a_{ij} = -\tfrac{1}{2}\delta_{ij}^2, \\
+b_{ij} &= -\tfrac{1}{2}\left(\delta_{ij}^2 - \bar{\delta}_{i\cdot}^2 - \bar{\delta}_{\cdot j}^2 + \bar{\delta}_{\cdot\cdot}^2\right),
+\end{aligned}
+$$ {#eq-double-centring}
+
+where $\bar{\delta}_{i\cdot}^2$, $\bar{\delta}_{\cdot j}^2$ and $\bar{\delta}_{\cdot\cdot}^2$ are the row, column and overall means of the squared dissimilarities.
+
+If the dissimilarities are distances between centred points, $\mathbf{B}$ is the matrix of their scalar products, and the following theorem turns that around [@young1938discussion].
+
+::: {#thm-young-householder}
+## Young and Householder
+Let $\boldsymbol{\Delta}$ be an $n \times n$ matrix of dissimilarities (@def-dissimilarity) and let $\mathbf{B}$ be its double-centred matrix from @eq-double-centring. There are points $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^K$ with $\lVert \mathbf{x}_i - \mathbf{x}_j \rVert = \delta_{ij}$ for all $i$ and $j$ if and only if $\mathbf{B}$ is positive semidefinite with rank at most $K$.
+:::
+
+::: {.proof}
+Suppose $\mathbf{B}$ is positive semidefinite of rank $K$. Write $\mathbf{B} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$, where $\boldsymbol{\Lambda}$ holds the $K$ positive eigenvalues and $\mathbf{V}$ the matching unit eigenvectors, and set $\mathbf{X} = \mathbf{V}\boldsymbol{\Lambda}^{\frac{1}{2}}$. Then $\mathbf{X}\mathbf{X}^\top = \mathbf{B}$, so $b_{ij} = \mathbf{x}_i^\top \mathbf{x}_j$ and
+
+$$
+\begin{aligned}
+\lVert \mathbf{x}_i - \mathbf{x}_j \rVert^2
+&= \mathbf{x}_i^\top \mathbf{x}_i - 2\,\mathbf{x}_i^\top \mathbf{x}_j + \mathbf{x}_j^\top \mathbf{x}_j \\
+&= b_{ii} - 2 b_{ij} + b_{jj} \\
+&= \delta_{ij}^2,
+\end{aligned}
+$$
+
+where the last step substitutes @eq-double-centring and uses $\delta_{ii} = 0$ and $\delta_{ij} = \delta_{ji}$.
+
+Conversely, if the $\delta_{ij}$ are distances between the rows of some $\mathbf{Z}$, then $\mathbf{B} = (\mathbf{H}\mathbf{Z})(\mathbf{H}\mathbf{Z})^\top$, which is positive semidefinite. @mardia1979multivariate [chap. 14] give the full proof.
+:::
+
+The proof is also the algorithm:
+
+1. Form $\mathbf{A}$ from the squared dissimilarities and double-centre it to get $\mathbf{B}$ (@eq-double-centring).
+2. Find the eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$ of $\mathbf{B}$ and their unit eigenvectors.
+3. Keep the $K$ largest eigenvalues in $\boldsymbol{\Lambda}_K$ and their eigenvectors in $\mathbf{V}_K$, and set
+
+$$
+\mathbf{X} = \mathbf{V}_K \boldsymbol{\Lambda}_K^{\frac{1}{2}}.
+$$ {#eq-classical-solution}
+
+When $\mathbf{B}$ has more than $K$ positive eigenvalues, or some negative ones, @eq-classical-solution is still the best $K$-dimensional answer in the sense that its scalar products $\hat{\mathbf{B}} = \mathbf{X}\mathbf{X}^\top$ minimise $\operatorname{tr}\bigl((\mathbf{B} - \hat{\mathbf{B}})^2\bigr)$ [@mardia1979multivariate].
+
+## Road distances in Europe {#sec-road-distances}
+
+R's `eurodist` data set holds the road distances in kilometres between 21 European cities, taken from @crystal1990cambridge.
+
+`cmdscale()` runs the algorithm above. Asking for all the eigenvalues shows whether the distances are Euclidean:
+
+```{r}
+fit <- cmdscale(eurodist, k = 2, eig = TRUE)
+round(fit$eig / 1e6, 2)
+```
+
+The eigenvalues are in millions of square kilometres. Eleven are positive, one is zero (because $\mathbf{H}\mathbf{1} = \mathbf{0}$) and nine are negative, as @fig-eigenvalues shows.
+
+```{r}
+#| label: fig-eigenvalues
+#| fig-cap: "Eigenvalues of the double-centred matrix of road distances, in millions. The negative eigenvalues, in grey, show that no configuration reproduces the road distances exactly."
+#| fig-width: 7
+#| fig-height: 3.5
+eigenvalues <- data.frame(
+  index = seq_along(fit$eig),
+  value = fit$eig / 1e6,
+  sign = ifelse(fit$eig < 0, "negative", "positive")
+)
+
+ggplot(eigenvalues, aes(index, value, fill = sign)) +
+  geom_col(width = 0.7) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  scale_fill_manual(
+    values = c(positive = book_ink, negative = book_muted),
+    guide = "none"
+  ) +
+  labs(x = "Eigenvalue number", y = "Eigenvalue (millions)")
+```
+
+::: {.callout-note}
+## Why road distances are not Euclidean
+By @thm-young-householder, the negative eigenvalues mean that no set of points, in any number of dimensions, has straight-line distances equal to the road distances. Roads bend around mountains and seas, so their lengths break the geometry of a flat map.
+:::
+
+The two largest eigenvalues still dominate. A common measure of fit divides the sum of the $K$ eigenvalues kept by the sum of the absolute values of all of them:
+
+$$
+\frac{\sum_{k=1}^{K} \lambda_k}{\sum_{k=1}^{n} \lvert \lambda_k \rvert}.
+$$
+
+Here it is `r round(fit$GOF[1], 2)`. Dividing by the sum of the positive eigenvalues instead gives `r round(fit$GOF[2], 2)`.
+
+MDS fixes a configuration only up to rotation and reflection, and the sign of each eigenvector depends on the linear algebra library R was built with.
+
+The function below flips the axes so that Stockholm is above Rome and Lisbon is to the left of Athens, which makes the map read like an atlas on any machine:
+
+```{r}
+orient <- function(conf) {
+  if (conf["Stockholm", 2] < conf["Rome", 2]) conf[, 2] <- -conf[, 2]
+  if (conf["Lisbon", 1] > conf["Athens", 1]) conf[, 1] <- -conf[, 1]
+  conf
+}
+
+conf <- orient(fit$points)
+colnames(conf) <- c("dim1", "dim2")
+round(conf[1:5, ])
+```
+
+```{r}
+#| label: fig-classical-map
+#| fig-cap: "Classical MDS of the road distances between 21 European cities. Both axes are in kilometres and share one scale."
+#| fig-width: 7
+#| fig-height: 5.5
+cities <- data.frame(city = rownames(conf), x = conf[, 1], y = conf[, 2])
+
+ggplot(cities, aes(x, y, label = city)) +
+  geom_point(size = 1.8) +
+  geom_text_repel(
+    size = 3.6, seed = 2026,
+    min.segment.length = 0.3, segment.colour = book_muted
+  ) +
+  coord_equal() +
+  labs(x = "Dimension 1 (km)", y = "Dimension 2 (km)")
+```
+
+@fig-classical-map recovers the shape of Europe from road distances alone, with Lisbon and Gibraltar in the south-west, Stockholm in the north and Athens far to the south-east.
+
+## The additive constant {#sec-additive-constant}
+
+Negative eigenvalues can be removed by adding a constant to every dissimilarity except those on the diagonal.
+
+The easiest version adds a constant $c$ to the squared dissimilarities:
+
+$$
+\delta_{ij}^2(c) =
+\begin{cases}
+\delta_{ij}^2 + c, & i \ne j, \\
+0, & i = j.
+\end{cases}
+$$ {#eq-additive-constant}
+
+This adds $\tfrac{c}{2}\mathbf{H}$ to $\mathbf{B}$, which raises every eigenvalue except the zero one by $\frac{c}{2}$, so the smallest $c$ that makes $\mathbf{B}$ positive semidefinite is $-2\lambda_n$.
+
+@cailliez1983additive solved the harder problem of adding a constant to the dissimilarities themselves, and `cmdscale(add = TRUE)` uses that solution:
+
+```{r}
+fit_added <- cmdscale(eurodist, k = 2, eig = TRUE, add = TRUE)
+c(squared = -2 * min(fit$eig), cailliez = fit_added$ac)
+```
+
+Adding about `r format(round(fit_added$ac, -1), big.mark = ",")` km to every road distance makes them Euclidean, but it also spreads the information over many more dimensions: the first two now give a fit of only `r round(fit_added$GOF[1], 2)`.
+
+@fig-additive-eigenvalues shows the same thing eigenvalue by eigenvalue.
+
+```{r}
+#| label: fig-additive-eigenvalues
+#| fig-cap: "Each eigenvalue as a share of the sum of their absolute values, for the road distances and with the additive constant. The constant removes the negative eigenvalues, in grey, but spreads the total over many more dimensions."
+#| fig-width: 7
+#| fig-height: 4.5
+shares <- function(eig, label) {
+  data.frame(
+    distances = label,
+    index = seq_along(eig),
+    share = eig / sum(abs(eig)),
+    sign = ifelse(eig < 0, "negative", "positive")
+  )
+}
+
+eigen_shares <- rbind(
+  shares(fit$eig, "Road distances"),
+  shares(fit_added$eig, "With the additive constant")
+)
+
+ggplot(eigen_shares, aes(index, share, fill = sign)) +
+  geom_col(width = 0.7) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  facet_wrap(~distances, ncol = 1) +
+  scale_fill_manual(
+    values = c(positive = book_ink, negative = book_muted),
+    guide = "none"
+  ) +
+  labs(x = "Eigenvalue number", y = "Share") +
+  theme(strip.background = element_blank())
+```
+
+For a map, keeping the original distances and ignoring the negative eigenvalues works better.
+
+## Principal coordinates and principal components {#sec-principal-coordinates}
+
+Often the data are not dissimilarities but an $n \times p$ matrix $\mathbf{Y}$ of measurements, and the dissimilarities are the Euclidean distances between its rows. Then
+
+$$
+\mathbf{B} = (\mathbf{H}\mathbf{Y})(\mathbf{H}\mathbf{Y})^\top
+\qquad\text{and}\qquad
+(\mathbf{H}\mathbf{Y})^\top(\mathbf{H}\mathbf{Y}) = n\mathbf{S},
+$$ {#eq-principal-coordinates}
+
+where $\mathbf{S}$ is the sample covariance matrix.
+
+The two products share their non-zero eigenvalues, so PCoA of Euclidean distances returns the principal component scores of $\mathbf{Y}$.
+
+The measurements in R's `iris` data show it:
+
+```{r}
+measurements <- as.matrix(iris[, 1:4])
+principal_coordinates <- cmdscale(dist(measurements), k = 2)
+principal_components <- prcomp(measurements)$x[, 1:2]
+all.equal(abs(unname(principal_coordinates)), abs(unname(principal_components)))
+```
+
+The two agree up to the sign of each axis.
+
+@fig-iris-pcoa plots the first two principal coordinates. The first one alone separates setosa from the other two species.
+
+```{r}
+#| label: fig-iris-pcoa
+#| fig-cap: "First two principal coordinates of the four flower measurements in `iris`, one point per flower. Colour and shape both show the species."
+#| fig-width: 7
+#| fig-height: 3.2
+flowers <- data.frame(
+  dim1 = principal_coordinates[, 1],
+  dim2 = principal_coordinates[, 2],
+  species = iris$Species
+)
+
+# Versicolor and virginica overlap, so they get the two most different colours.
+# A thin white edge keeps overlapping points apart.
+ggplot(flowers, aes(dim1, dim2, fill = species, shape = species)) +
+  geom_point(size = 2.4, colour = "white", stroke = 0.4) +
+  scale_fill_manual(values = c(
+    setosa = book_groups[["teal"]],
+    versicolor = book_groups[["blue"]],
+    virginica = book_groups[["orange"]]
+  )) +
+  scale_shape_manual(values = c(setosa = 21, versicolor = 24, virginica = 22)) +
+  coord_equal() +
+  labs(
+    x = "Principal coordinate 1", y = "Principal coordinate 2",
+    fill = "Species", shape = "Species"
+  )
+```

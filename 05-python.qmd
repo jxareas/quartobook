@@ -1,0 +1,150 @@
+---
+jupyter: python3
+---
+
+# Applied multidimensional scaling in Python {#sec-python}
+
+This chapter runs on Python through Jupyter. It contains only Python code and sets `jupyter: python3` at the top, so Quarto renders it without R.
+
+If your book does not use Python, delete this file and its line in `_quarto.yml`.
+
+It repeats the classical solution of @sec-classical-mds with NumPy, fits metric MDS with scikit-learn [@pedregosa2011scikit] and draws the map with plotnine, a Python version of ggplot2.
+
+## Classical MDS with NumPy {#sec-numpy}
+
+The road distances from @sec-road-distances are saved in the repository as a CSV file, so this chapter does not need R:
+
+```{python}
+import numpy as np
+import pandas as pd
+
+eurodist = pd.read_csv("datasets/eurodist.csv", index_col=0)
+eurodist.iloc[:5, :5]
+```
+
+The next cell follows the algorithm of @sec-classical-scaling step by step. It builds the centring matrix of @eq-centring-matrix, double-centres the squared distances as in @eq-double-centring and keeps the two largest eigenvalues for the coordinates of @eq-classical-solution.
+
+```{python}
+delta = eurodist.to_numpy(dtype=float)
+n = len(delta)
+
+H = np.eye(n) - np.ones((n, n)) / n
+B = H @ (-0.5 * delta**2) @ H
+
+eigenvalues, eigenvectors = np.linalg.eigh(B)
+largest = np.argsort(eigenvalues)[::-1][:2]
+X = eigenvectors[:, largest] * np.sqrt(eigenvalues[largest])
+```
+
+The same orientation rule as in R makes the result comparable. Its first rows match the coordinates printed in @sec-road-distances:
+
+```{python}
+def orient(conf):
+    """Put Stockholm above Rome and Lisbon to the left of Athens."""
+    conf = conf.copy()
+    if conf.loc["Stockholm", "dim2"] < conf.loc["Rome", "dim2"]:
+        conf["dim2"] = -conf["dim2"]
+    if conf.loc["Lisbon", "dim1"] > conf.loc["Athens", "dim1"]:
+        conf["dim1"] = -conf["dim1"]
+    return conf
+
+
+classical = orient(
+    pd.DataFrame(X, index=eurodist.index, columns=["dim1", "dim2"])
+)
+classical.head().round().astype(int)
+```
+
+## SMACOF with scikit-learn {#sec-scikit-learn}
+
+scikit-learn's `MDS` class runs SMACOF (@sec-smacof). Every argument that matters is given explicitly, so that a change of default in a later release does not change the result.
+
+`metric="precomputed"` says that the input is already a matrix of distances, and `normalized_stress=True` reports Stress-1 (@eq-stress-1) instead of raw stress:
+
+```{python}
+from sklearn.manifold import MDS
+
+mds = MDS(
+    n_components=2,
+    metric_mds=True,
+    metric="precomputed",
+    init="classical_mds",
+    n_init=1,
+    normalized_stress=True,
+    random_state=0,
+)
+fitted = mds.fit_transform(delta)
+round(float(mds.stress_), 3)
+```
+
+The Stress-1 is the same as the `smacof` fit in @sec-road-distances-again, as it should be: both packages minimise the same stress from the same classical start.
+
+As in @sec-road-distances-again, the configuration is rotated to its principal axes and then oriented:
+
+```{python}
+centred = fitted - fitted.mean(axis=0)
+_, _, axes = np.linalg.svd(centred, full_matrices=False)
+metric = orient(
+    pd.DataFrame(centred @ axes.T, index=eurodist.index, columns=["dim1", "dim2"])
+)
+```
+
+## A map with plotnine {#sec-plotnine}
+
+plotnine has the same classic theme as ggplot2. The colours repeat `$book-ink` and `$book-muted` from `custom.scss`, and the typeface comes from the same font files as the R figures, so that the figure matches the R chapters:
+
+```{python}
+from matplotlib import font_manager
+from plotnine import (
+    aes, coord_equal, element_line, element_text, geom_point, geom_text,
+    ggplot, labs, scale_x_continuous, theme, theme_classic, theme_set,
+)
+
+BOOK_INK = "#1a1a1a"
+BOOK_MUTED = "#6b6b6b"
+BOOK_FONT = "Cormorant Garamond"
+
+# Register the book's typeface from the copy in fonts/ so the figure can use
+# it without installing it. The files are weights 500 and 700, so text asks
+# for 500 rather than the default 400.
+for weight in ("Medium", "Bold"):
+    font_manager.fontManager.addfont(f"fonts/CormorantGaramond-{weight}.ttf")
+
+theme_set(
+    theme_classic(base_size=14, base_family=BOOK_FONT)
+    + theme(
+        text=element_text(color=BOOK_INK, weight=500),
+        axis_text=element_text(color=BOOK_INK, weight=500),
+        axis_line=element_line(color=BOOK_INK),
+        axis_ticks=element_line(color=BOOK_INK),
+        figure_size=(7, 5.5),
+    )
+)
+```
+
+```{python}
+#| label: fig-python-map
+#| fig-cap: "Metric MDS of the road distances, fitted with scikit-learn and drawn with plotnine. Both axes share one scale."
+cities = metric.reset_index(names="city")
+
+# adjustText stops after one second unless told otherwise, so labels would
+# land in different places on faster or slower machines. A fixed number of
+# iterations gives the same map every time.
+(
+    ggplot(cities, aes("dim1", "dim2", label="city"))
+    + geom_point(color=BOOK_INK, size=1.8)
+    + geom_text(
+        color=BOOK_INK,
+        family=BOOK_FONT,
+        fontweight=500,
+        size=11,
+        adjust_text={
+            "iter_lim": 500,
+            "arrowprops": {"arrowstyle": "-", "color": BOOK_MUTED},
+        },
+    )
+    + scale_x_continuous(expand=(0.12, 0))
+    + coord_equal()
+    + labs(x="Dimension 1 (km)", y="Dimension 2 (km)")
+)
+```

@@ -17,14 +17,21 @@ book:
     header: "[Table of contents]{.sidebar-toc-label}"
     footer: "[View book source](https://github.com/jxareas/quartobook)"
   page-footer:
-    left: "**QuartoBook** was written by Jonathan Areas."
+    left: "**QuartoBook** was written by Jonathan Areas as a template for Quarto books in R and Python. The chapters are samples."
     right: "Built with [Quarto](https://quarto.org)."
   chapters:
     - index.qmd
-    - 01-introduction-r.qmd
-    - 02-descriptive-statistics.qmd
-    - 03-linear-regression.qmd
-    - 04-python.qmd
+    - 01-introduction.qmd
+    # `text` sets a shorter label for the sidebar and the previous and next
+    # links. The chapter heading keeps the full title.
+    - href: 02-classical-mds.qmd
+      text: "Principal coordinates analysis"
+    - href: 03-metric-mds.qmd
+      text: "Metric MDS"
+    - href: 04-non-metric-mds.qmd
+      text: "Non-metric MDS"
+    - href: 05-python.qmd
+      text: "Applied MDS in Python"
     - references.qmd
 
 bibliography: references.bib

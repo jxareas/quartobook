@@ -4,9 +4,11 @@
 
 // Web fonts. This replaces the base theme's own font import. Set it to false
 // to stop loading fonts from Google and use only the system fallbacks below.
-$web-font-path: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Mono:wght@400;500&display=swap";
+$web-font-path: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fira+Code:wght@400;500&display=swap";
 
-// Colours: black ink on white paper with greys and no accent colour
+// Colours: black ink on white paper with greys and no accent colour.
+// Figures repeat $book-ink and $book-muted in _common.R (R) and 05-python.qmd
+// (Python), so change those too when you change these.
 $book-ink: #1a1a1a;    // body text, headings and links
 $book-muted: #6b6b6b;  // numbers, labels, captions and secondary links
 $book-rule: #e0e0e0;   // dividers and borders
@@ -18,13 +20,14 @@ $headings-color: $book-ink;
 $link-color: $book-ink;
 $link-hover-color: $book-muted;
 
-// Fonts: Cormorant Garamond everywhere except code. It has a small x-height,
+// Fonts: Cormorant Garamond everywhere except code, which uses Fira Code.
+// Figures use the copy of Cormorant Garamond in fonts/. It has a small x-height,
 // so the base size and weight are set higher than usual.
 $book-serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
 $font-family-sans-serif: $book-serif;
 $font-family-base: $book-serif;
 $headings-font-family: $book-serif;
-$font-family-monospace: "DM Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+$font-family-monospace: "Fira Code", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
 // Typography
 $font-size-base: 1.2rem;
@@ -229,7 +232,7 @@ figcaption,
   color: $book-muted;
 }
 
-// Code: DM Mono is wider than the serif, so it is set smaller than the text.
+// Code: Fira Code is wider than the serif, so it is set smaller than the text.
 // Code and its output share the same rounded grey box.
 code,
 pre {
@@ -243,7 +246,7 @@ code {
 pre,
 pre.sourceCode,
 .cell-output pre {
-  font-size: 0.72em;
+  font-size: 0.66em;
 }
 
 div.sourceCode,
