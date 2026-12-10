@@ -1,0 +1,16 @@
+/*-- scss:defaults --*/
+
+// All branding lives in this file: change the colour and fonts here.
+
+// Web fonts. This replaces the base theme's own font import. Set it to false
+// to stop loading fonts from Google and use only the system fallbacks below.
+$web-font-path: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Poppins:wght@500;600;700&display=swap";
+
+$primary: #4E11A8;
+$link-color: $primary;
+
+$font-family-sans-serif: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "DM Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+/*-- scss:rules --*/

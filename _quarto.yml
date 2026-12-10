@@ -1,0 +1,36 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "QuartoBook"
+  subtitle: "A Quarto book template for R and Python"
+  author: "Jon Areas"
+  date: today
+  date-format: long
+  repo-url: https://github.com/jxareas/quartobook
+  repo-branch: master
+  repo-actions: [edit, source]
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - 01-introduction-r.qmd
+    - 02-descriptive-statistics.qmd
+    - 03-linear-regression.qmd
+    - 04-python.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - custom.scss
+    toc: true
+    code-copy: true
+    fig-align: center
+
+execute:
+  freeze: auto

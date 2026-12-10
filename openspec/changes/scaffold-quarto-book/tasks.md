@@ -12,9 +12,9 @@
 ## 3. Book configuration
 
 - [ ] 3.1 Write `_quarto.yml`: book project with `_book` output, title "QuartoBook", author "Jon Areas", date, `repo-url` `https://github.com/jxareas/quartobook` on branch `master` with edit and source actions, search and page navigation, the chapter list from the `book-project` spec, `references.bib` as the bibliography, the `cosmo` + `custom.scss` HTML theme with table of contents and code copy, and `execute: freeze: auto`. Verify that `quarto inspect` succeeds and lists the files in the specified order
-- [ ] 3.2 Write `_common.R` that loads `ggplot2`, sets a fixed seed and sets knitr options (`comment = "#>"`, centred figures), and verify that `Rscript -e 'source("_common.R")'` runs without errors
+- [x] 3.2 Write `_common.R` that loads `ggplot2`, sets a fixed seed and sets knitr options (`comment = "#>"`, centred figures), and verify that `Rscript -e 'source("_common.R")'` runs without errors
 - [ ] 3.3 Write `custom.scss` with the Google Fonts import, `$primary: #4E11A8`, `$link-color: $primary` and Lato, Poppins and DM Mono font stacks with system fallbacks, and verify it compiles during the first chapter render in 4.3
-- [ ] 3.4 Write `references.bib` with the five works from design.md and `references.qmd` with an unnumbered References heading and the bibliography placeholder, and verify each BibTeX entry has an author, title and year
+- [x] 3.4 Write `references.bib` with the five works from design.md and `references.qmd` with an unnumbered References heading and the bibliography placeholder, and verify each BibTeX entry has an author, title and year
 
 ## 4. Content
 
