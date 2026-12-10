@@ -1,53 +1,92 @@
 /*-- scss:defaults --*/
 
-// All branding lives in this file: change the colour and fonts here.
+// All branding lives in this file: change the colours and fonts here.
 
 // Web fonts. This replaces the base theme's own font import. Set it to false
 // to stop loading fonts from Google and use only the system fallbacks below.
-$web-font-path: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap";
+$web-font-path: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Mono:wght@400;500&display=swap";
 
-// Colours
-$primary: #4E11A8;
-$link-color: $primary;
-$book-muted: #6c757d;   // chapter and section numbers
-$book-code-bg: #f3f3f5; // code blocks and their output
+// Colours: black ink on white paper with greys and no accent colour
+$book-ink: #1a1a1a;    // body text, headings and links
+$book-muted: #6b6b6b;  // numbers, labels, captions and secondary links
+$book-rule: #e0e0e0;   // dividers and borders
+$book-tint: #f4f4f4;   // code blocks, their output and the footer
 
-// Fonts
-$font-family-sans-serif: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$headings-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$primary: $book-ink;
+$body-color: $book-ink;
+$headings-color: $book-ink;
+$link-color: $book-ink;
+$link-hover-color: $book-muted;
+
+// Fonts: Cormorant Garamond everywhere except code. It has a small x-height,
+// so the base size and weight are set higher than usual.
+$book-serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
+$font-family-sans-serif: $book-serif;
+$font-family-base: $book-serif;
+$headings-font-family: $book-serif;
 $font-family-monospace: "DM Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
 // Typography
-$line-height-base: 1.7;
-$headings-font-weight: 400;
+$font-size-base: 1.2rem;
+$font-weight-base: 500;
+$line-height-base: 1.6;
+$headings-font-weight: 600;
 
 // Sidebar and table of contents
-$sidebar-fg: $primary;
-$sidebar-font-size: 1rem;
-$toc-color: $primary;
-$toc-font-size: 0.9rem;
+$sidebar-fg: $book-ink;
+$sidebar-font-size: 1.1rem;
+$toc-color: $book-ink;
+$toc-font-size: 1rem;
 
-// Code
-$code-color: #343a40;
-$code-bg: $book-code-bg;
-$code-block-bg: $book-code-bg;
+// Code: an ink bar down the left edge marks code blocks, not their output
+$code-color: $book-ink;
+$code-bg: $book-tint;
+$code-block-bg: $book-tint;
+$code-block-border-left: $book-ink;
+$code-block-border-left-size: 3px;
 
-// Footer
-$footer-bg: $primary;
-$footer-fg: #fff;
-$footer-font-size: 0.95em;
+// Footer: an ink band with white text
+$footer-bg: $book-ink;
+$footer-fg: rgba(#fff, 0.8);
+$footer-font-size: 1rem;
 
 /*-- scss:rules --*/
 
-// A thin brand bar across the top of every page
+// A thin ink rule across the top of every page
 body {
-  border-top: 4px solid $primary;
+  border-top: 3px solid $book-ink;
 }
 
-// Headings: regular weight, grey numbers and no rule under level 2
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6 {
-  font-weight: $headings-font-weight;
+// Links in the text: ink with a light underline that darkens on hover
+#quarto-document-content a:not(.anchorjs-link) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba($book-ink, 0.35);
+}
+
+#quarto-document-content a:not(.anchorjs-link):hover {
+  color: $book-ink;
+  text-decoration-color: $book-ink;
+}
+
+// Cormorant defaults to old-style numerals, where a "1" looks like an "i".
+// A book full of figures, sections and statistics reads better with lining
+// numerals, and tables also line their digits up in columns.
+body {
+  font-variant-numeric: lining-nums;
+}
+
+table {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+// Rules: a solid ink rule closes each page title, and a light grey hairline
+// opens each section, in place of Quarto's line under level 2 headings
+#title-block-header,
+body.nav-sidebar #title-block-header {
+  border-bottom: 2px solid $book-ink;
+  padding-bottom: 1rem;
+  margin-block-end: 2rem;
 }
 
 h2 {
@@ -55,9 +94,26 @@ h2 {
   padding-bottom: 0;
 }
 
+#quarto-document-content h2 {
+  border-top: 1px solid $book-rule;
+  padding-top: 0.75rem;
+  margin-top: 2.5rem;
+}
+
 .chapter-number,
 .header-section-number {
   color: $book-muted;
+  font-weight: 500;
+}
+
+// Small capital labels for the sidebars
+@mixin book-label {
+  font-family: $book-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $book-ink;
 }
 
 // Left sidebar: title, search, "Table of contents" label, chapters and a
@@ -71,15 +127,20 @@ h2 {
   #quarto-sidebar > .quarto-sidebar-header { order: 3; }
   #quarto-sidebar > .sidebar-menu-container { order: 4; }
   #quarto-sidebar > .quarto-sidebar-footer { order: 5; }
+
+  // A hairline between the sidebar and the text
+  #quarto-sidebar {
+    border-right: 1px solid $book-rule;
+  }
 }
 
 .sidebar-title {
-  font-size: 1.4rem;
+  font-size: 1.7rem;
+  font-weight: 600;
 }
 
 .sidebar-title a {
-  color: $primary;
-  font-family: $headings-font-family;
+  color: $book-ink;
 }
 
 .sidebar-title .quarto-navigation-tool {
@@ -88,13 +149,11 @@ h2 {
 }
 
 .quarto-sidebar-header p {
-  margin: 1.5rem 0 0.25rem;
+  margin: 1.5rem 0 0.4rem;
 }
 
 .sidebar-toc-label {
-  font-family: $headings-font-family;
-  font-size: 0.95rem;
-  color: $body-color;
+  @include book-label;
 }
 
 #quarto-sidebar .sidebar-menu-container,
@@ -115,6 +174,7 @@ h2 {
 .sidebar-link:hover .chapter-title,
 .sidebar-link:hover .menu-text {
   text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .sidebar-link.active .chapter-title,
@@ -123,68 +183,108 @@ h2 {
 }
 
 .quarto-sidebar-footer {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid $gray-300;
+  border-top: 1px solid $book-rule;
 }
 
 .quarto-sidebar-footer p {
   margin: 0;
 }
 
-// Source links in both sidebars use the link colour, underlined on hover
+// Source links in both sidebars are grey, underlined on hover
 .quarto-sidebar-footer a,
 .sidebar .toc-actions ul li a {
-  color: $primary;
+  color: $book-muted;
   text-decoration: none;
 }
 
 .quarto-sidebar-footer a:hover,
 .sidebar .toc-actions ul li a:hover {
+  color: $book-ink;
   text-decoration: underline;
 }
 
 .sidebar .toc-actions {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid $gray-300;
+  border-top: 1px solid $book-rule;
 }
 
 // Table of contents on the right
 #toc-title {
-  font-family: $headings-font-family;
+  @include book-label;
 }
 
 #TOC .nav-link.active {
-  background-color: rgba($primary, 0.06);
+  font-weight: 700;
 }
 
-// Code and its output share the same rounded grey box
+// Figure captions in italics
+figcaption,
+.figure-caption {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: $book-muted;
+}
+
+// Code: DM Mono is wider than the serif, so it is set smaller than the text.
+// Code and its output share the same rounded grey box.
+code,
+pre {
+  font-weight: 400;
+}
+
+code {
+  font-size: 0.78em;
+}
+
+pre,
+pre.sourceCode,
+.cell-output pre {
+  font-size: 0.72em;
+}
+
 div.sourceCode,
 .cell-output pre {
   border-radius: 0.375rem;
 }
 
+// Quarto hangs the code bar into the left margin. Code and output boxes share
+// the text column instead, and the bar gets a square edge.
+div.sourceCode {
+  margin-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
 .cell-output pre {
-  background-color: $book-code-bg;
+  background-color: $book-tint;
+  border: none;
   padding: 0.6em 0.8em;
 }
 
-// Previous and next links as raised cards
+// Previous and next links as plain underlined text, with the arrow left bare
 .page-navigation .nav-page a {
-  display: inline-block;
-  padding: 0.6rem 1rem;
-  border-radius: 0.375rem;
-  box-shadow: 0 0.125rem 0.6rem rgba(0, 0, 0, 0.12);
+  color: $book-ink;
 }
 
-.page-navigation .nav-page a:hover {
-  box-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.18);
-}
-
-// Footer links stay readable on the purple band
-.nav-footer a {
-  color: $footer-fg;
+.page-navigation .nav-page .nav-page-text {
+  font-size: 1.1rem;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba($book-ink, 0.35);
+}
+
+.page-navigation .nav-page a:hover .nav-page-text {
+  text-decoration-color: $book-ink;
+}
+
+// Footer links stay readable on the ink band
+.nav-footer a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

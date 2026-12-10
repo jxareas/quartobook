@@ -32,7 +32,7 @@ slope, intercept = np.polyfit(boston["lstat"], boston["medv"], deg=1)
 grid = np.linspace(boston["lstat"].min(), boston["lstat"].max(), 100)
 
 fig, ax = plt.subplots()
-ax.scatter(boston["lstat"], boston["medv"], s=12, alpha=0.6, color="#4E11A8")
+ax.scatter(boston["lstat"], boston["medv"], s=12, alpha=0.5, color="#1a1a1a")
 ax.plot(grid, intercept + slope * grid, color="red")
 ax.set_xlabel("lstat (lower-status share of the population, %)")
 ax.set_ylabel("medv (median home value, thousands of USD)")

@@ -9,7 +9,7 @@ A [Quarto](https://quarto.org) book template for R and Python. Copy it, replace 
 - A Python chapter that runs through Jupyter, with no R involved.
 - Stored execution results in `_freeze/`, so the book can be rebuilt without running R or Python again.
 - Numbered figures and equations, links between sections, citations from `references.bib` and callout boxes, all shown in the sample chapters.
-- A purple theme (`#4E11A8`) with Lato, Poppins and DM Mono, defined in one file, `custom.scss`.
+- An editorial black, white and grey theme with Cormorant Garamond and DM Mono, defined in one file, `custom.scss`.
 
 ## Prerequisites
 
@@ -56,7 +56,7 @@ On GitHub, click **Use this template** to create a new repository from this one.
 | File | What to change |
 |---|---|
 | `_quarto.yml` | Title, subtitle, author, `repo-url`, `repo-branch` and the `chapters:` list |
-| `custom.scss` | Primary colour and fonts. Set `$web-font-path` to `false` to stop loading fonts from Google |
+| `custom.scss` | Colours (`$book-ink` and the greys below it) and fonts. Set `$web-font-path` to `false` to stop loading fonts from Google |
 | `_common.R` | Packages and knitr options shared by every R chapter |
 | `index.qmd` | The Preface |
 | `0*.qmd` | The sample chapters: rewrite or delete them |
