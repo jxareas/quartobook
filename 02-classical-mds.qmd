@@ -9,7 +9,7 @@ Principal coordinates analysis (PCoA), also known as classical multidimensional 
 
 The name principal coordinates comes from @gower1966distance, who showed that the method applied to the distances between the rows of a data matrix gives the same answer as principal component analysis (@sec-principal-coordinates).
 
-## Classical scaling {#sec-classical-scaling}
+## Classical multidimensional scaling {#sec-classical-scaling}
 
 Distances alone do not fix an origin, so the method first centres the problem. The centring matrix
 
