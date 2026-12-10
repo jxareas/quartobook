@@ -42,8 +42,9 @@ theme_set(theme_classic(base_size = 14, base_family = book_font, ink = book_ink)
 update_geom_defaults(GeomText, aes(family = book_font))
 update_geom_defaults(GeomTextRepel, aes(colour = book_ink, family = book_font))
 
-# Three muted colours for telling up to three groups apart: deep blue, burnt
-# orange and teal. Every pair stays distinct for readers with red-green colour
-# blindness and each has at least 3:1 contrast on white. Give the groups a
+# Three muted colours for telling up to three groups apart: brick, coffee brown
+# and ochre, the inks of an old printed plate. Each has at least 3:1 contrast
+# on white. Brick and coffee look alike to readers with red-green colour
+# blindness, so give them to groups that sit apart, and give every group a
 # second cue too, such as shape, so the figure also reads in print.
-book_groups <- c(blue = "#1c5c9c", orange = "#cc6a28", teal = "#16917a")
+book_groups <- c(brick = "#a43b38", coffee = "#6f4e37", ochre = "#ac8b26")

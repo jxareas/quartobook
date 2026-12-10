@@ -291,3 +291,29 @@ div.sourceCode {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+// Quarto splits the footer into three equal columns, which wraps the credit
+// on the left onto two lines. On wider screens the credit and the Quarto link
+// take the width they need, the empty middle column fills the gap, and both
+// stay on one row, centred in the band. On narrower screens only the credit
+// wraps.
+@include media-breakpoint-up(md) {
+  .nav-footer {
+    flex-wrap: nowrap;
+    align-items: center;
+    column-gap: 2rem;
+  }
+
+  .nav-footer-left {
+    flex: 0 1 auto;
+  }
+
+  .nav-footer-right {
+    flex: 0 0 auto;
+  }
+
+  .nav-footer-center {
+    flex: 1 1 0px;
+    min-height: 0;
+  }
+}
