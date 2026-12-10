@@ -47,3 +47,15 @@ Justfile text eol=lf
 *.Rmd linguist-language=R linguist-detectable
 Justfile linguist-detectable=false
 *.tex linguist-detectable=false
+
+# Quarto book sources use LF line endings
+*.qmd text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.scss text eol=lf
+*.css text eol=lf
+*.bib text eol=lf
+*.txt text eol=lf
+
+# Stored execution results are generated: collapse them in PR diffs and skip them in language stats
+_freeze/** linguist-generated=true

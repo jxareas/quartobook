@@ -5,9 +5,9 @@
 
 ## 2. Repository setup
 
-- [ ] 2.1 Add a Quarto block to `.gitignore` (`/.quarto/`, `/_book/`, `**/*.quarto_ipynb`), and verify that `git check-ignore -v` matches `_book/index.html`, `.quarto/x` and `a.quarto_ipynb` but not `_freeze/x.json`
-- [ ] 2.2 Add LF rules to `.gitattributes` for `*.qmd`, `*.yml`, `*.yaml`, `*.scss`, `*.css`, `*.bib` and `*.txt`, plus `_freeze/** linguist-generated=true`, and verify with `git check-attr eol -- a.qmd` (prints `lf`) and `git check-attr linguist-generated -- _freeze/a/b.json` (prints `true`)
-- [ ] 2.3 Add `QuartoBook.Rproj` with standard RStudio options and no Python path settings, and verify the file exists and contains no `Python` lines
+- [x] 2.1 Add a Quarto block to `.gitignore` (`/.quarto/`, `/_book/`, `**/*.quarto_ipynb`), and verify that `git check-ignore -v` matches `_book/index.html`, `.quarto/x` and `a.quarto_ipynb` but not `_freeze/x.json`
+- [x] 2.2 Add LF rules to `.gitattributes` for `*.qmd`, `*.yml`, `*.yaml`, `*.scss`, `*.css`, `*.bib` and `*.txt`, plus `_freeze/** linguist-generated=true`, and verify with `git check-attr eol -- a.qmd` (prints `lf`) and `git check-attr linguist-generated -- _freeze/a/b.json` (prints `true`)
+- [x] 2.3 Add `QuartoBook.Rproj` with standard RStudio options and no Python path settings, and verify the file exists and contains no `Python` lines
 
 ## 3. Book configuration
 
