@@ -38,5 +38,5 @@ The sample text and dataset are adapted from the `master` branch of https://gith
 
 ## 6. Documentation
 
-- [ ] 6.1 Rewrite `README.md` with what QuartoBook is, prerequisites and install commands (Quarto 1.10 or later, R 4.6 with its packages, Python 3.14 with `requirements.txt`), preview and render commands, the files to edit when starting a new book (`_quarto.yml`, `custom.scss`, `_common.R`, chapter files), how to drop the Python chapter, a note to render before committing, and the repository layout. Verify that every command in it matches the ones used in this task list
-- [ ] 6.2 Run `openspec validate scaffold-quarto-book --strict`, and verify that it passes
+- [x] 6.1 Rewrite `README.md` with what QuartoBook is, prerequisites and install commands (Quarto 1.10 or later, R 4.6 with its packages, Python 3.14 with `requirements.txt`), preview and render commands, the files to edit when starting a new book (`_quarto.yml`, `custom.scss`, `_common.R`, chapter files), how to drop the Python chapter, a note to render before committing, and the repository layout. Verify that every command in it matches the ones used in this task list
+- [x] 6.2 Run `openspec validate scaffold-quarto-book --strict`, and verify that it passes
