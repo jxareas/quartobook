@@ -1,13 +1,13 @@
-# Classical MDS and Principal Coordinates {#sec-classical-mds}
+# Principal Coordinates Analysis (PCoA) {#sec-classical-mds}
 
 ```{r}
 #| include: false
 source("_common.R")
 ```
 
-Classical MDS takes $f$ in @eq-mds-goal to be the identity and asks for points whose Euclidean distances equal the dissimilarities. When such points exist, an eigendecomposition finds them in one step [@torgerson1952multidimensional].
+Principal coordinates analysis (PCoA), also known as classical multidimensional scaling or classical MDS, takes $f$ in @eq-mds-goal to be the identity and asks for points whose Euclidean distances equal the dissimilarities. When such points exist, an eigendecomposition finds them in one step [@torgerson1952multidimensional].
 
-The same method applied to a data matrix is known as principal coordinate analysis [@gower1966distance].
+The name principal coordinates comes from @gower1966distance, who showed that the method applied to the distances between the rows of a data matrix gives the same answer as principal component analysis (@sec-principal-coordinates).
 
 ## Classical scaling {#sec-classical-scaling}
 
@@ -175,7 +175,7 @@ Adding about `r format(round(fit_added$ac, -1), big.mark = ",")` km to every roa
 
 For a map, keeping the original distances and ignoring the negative eigenvalues works better.
 
-## Principal coordinates {#sec-principal-coordinates}
+## Principal coordinates and principal components {#sec-principal-coordinates}
 
 Often the data are not dissimilarities but an $n \times p$ matrix $\mathbf{Y}$ of measurements, and the dissimilarities are the Euclidean distances between its rows. Then
 
@@ -187,7 +187,7 @@ $$ {#eq-principal-coordinates}
 
 where $\mathbf{S}$ is the sample covariance matrix.
 
-The two products share their non-zero eigenvalues, so classical MDS of Euclidean distances returns the principal component scores of $\mathbf{Y}$. @gower1966distance called these the principal coordinates.
+The two products share their non-zero eigenvalues, so PCoA of Euclidean distances returns the principal component scores of $\mathbf{Y}$.
 
 The measurements in R's `iris` data show it:
 

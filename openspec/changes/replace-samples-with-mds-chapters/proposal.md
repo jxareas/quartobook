@@ -4,7 +4,7 @@ The sample chapters show that R and Python code runs in the book, but they show 
 
 ## What Changes
 
-- Replace the four sample chapters and the Boston housing data with five short chapters on MDS: an introduction, classical MDS and principal coordinates, metric MDS, non-metric MDS and MDS in Python.
+- Replace the four sample chapters and the Boston housing data with five short chapters on MDS: an introduction, principal coordinates analysis (also called classical MDS), metric MDS, non-metric MDS and MDS in Python.
 - Keep each chapter short. The chapters exist to show Quarto features, not to teach MDS in full.
 - Show how Quarto typesets mathematics: inline and display equations, numbered equations, multi-line derivations, matrices and piecewise definitions, plus numbered definitions and theorems that other chapters can link to.
 - Give every figure one classic look that matches the page: white background, axis lines without a grid, ink marks and text. R figures use ggplot2's classic theme, set once for every chapter, and the Python figure uses plotnine with the same theme so R and Python figures look alike.

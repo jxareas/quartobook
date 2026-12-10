@@ -1,11 +1,15 @@
 ## MODIFIED Requirements
 
 ### Requirement: Chapters appear in a fixed order
-The book SHALL present its pages in this order: an unnumbered Preface, then the numbered chapters Introduction to Multidimensional Scaling, Classical MDS and Principal Coordinates, Metric MDS, Non-metric MDS and MDS in Python, then an unnumbered References page.
+The book SHALL present its pages in this order: an unnumbered Preface, then the numbered chapters Introduction to Multidimensional Scaling, Principal Coordinates Analysis, Metric MDS, Non-metric MDS and MDS in Python, then an unnumbered References page.
 
 #### Scenario: Sidebar order
 - **WHEN** a reader opens the rendered book
-- **THEN** the sidebar lists Preface, 1 Introduction to Multidimensional Scaling, 2 Classical MDS and Principal Coordinates, 3 Metric MDS, 4 Non-metric MDS, 5 MDS in Python and References, in that order
+- **THEN** the sidebar lists Preface, 1 Introduction to Multidimensional Scaling, 2 Principal Coordinates Analysis, 3 Metric MDS, 4 Non-metric MDS, 5 MDS in Python and References, in that order
+
+#### Scenario: Short label for the Principal Coordinates Analysis chapter
+- **WHEN** a reader opens the Principal Coordinates Analysis chapter
+- **THEN** its heading reads "2 Principal Coordinates Analysis (PCoA)", while the sidebar, the previous and next links on neighbouring pages and the page title bar on narrow screens read "2 Principal Coordinates Analysis"
 
 #### Scenario: Page navigation
 - **WHEN** a reader is on a chapter page
@@ -15,7 +19,7 @@ The book SHALL present its pages in this order: an unnumbered Preface, then the 
 Every chapter SHALL render correctly in its own session. No chapter SHALL rely on packages, options or objects created by another chapter. R chapters SHALL get their packages and shared options from one shared setup file that each of them loads.
 
 #### Scenario: Rendering a single chapter
-- **WHEN** a user renders only the Classical MDS and Principal Coordinates chapter
+- **WHEN** a user renders only the Principal Coordinates Analysis chapter
 - **THEN** the chapter renders without errors and its plots appear
 
 #### Scenario: Changing shared setup
@@ -30,7 +34,7 @@ Examples that draw random numbers SHALL produce the same output on every executi
 - **THEN** its metric MDS configuration and stress are identical both times
 
 #### Scenario: Re-executing a labelled map
-- **WHEN** the Classical MDS and Principal Coordinates chapter is executed twice from a clean state
+- **WHEN** the Principal Coordinates Analysis chapter is executed twice from a clean state
 - **THEN** the city labels on its map are in the same places both times
 
 ### Requirement: Pages link back to the source repository
@@ -48,8 +52,8 @@ Every link to another site SHALL open in a new tab, including "Edit this page", 
 - **THEN** GitHub opens in a new tab and the book stays open in the current one
 
 #### Scenario: Following a cross-reference
-- **WHEN** a reader clicks a link in the MDS in Python chapter to an equation in the Classical MDS and Principal Coordinates chapter
-- **THEN** the Classical MDS and Principal Coordinates page opens in the same tab
+- **WHEN** a reader clicks a link in the MDS in Python chapter to an equation in the Principal Coordinates Analysis chapter
+- **THEN** the Principal Coordinates Analysis page opens in the same tab
 
 ### Requirement: Book is searchable
 The rendered book SHALL include full-text search across all pages.

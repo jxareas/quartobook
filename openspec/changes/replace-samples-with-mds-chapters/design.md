@@ -37,12 +37,14 @@ File names keep the numbered prefixes from the scaffold. Each chapter's heading 
 | File | Title | Sections | Maths | Figures |
 |---|---|---|---|---|
 | `01-introduction.qmd` | Introduction to Multidimensional Scaling | from distances to a map, dissimilarities and similarities, measuring distance, metric and non-metric MDS | definitions of a dissimilarity and a similarity, the Minkowski distance | unit circles of the Minkowski distance for λ = 1, 2 and ∞ |
-| `02-classical-mds.qmd` | Classical MDS and Principal Coordinates | classical scaling, road distances in Europe, the additive constant, principal coordinates | the Young and Householder theorem with a proof sketch, the centring matrix written out, B = HAH and X = VΛ^½ | eigenvalues, map |
+| `02-classical-mds.qmd` | Principal Coordinates Analysis (PCoA) | classical scaling, road distances in Europe, the additive constant, principal coordinates and principal components | the Young and Householder theorem with a proof sketch, the centring matrix written out, B = HAH and X = VΛ^½ | eigenvalues, map |
 | `03-metric-mds.qmd` | Metric MDS | stress, SMACOF, road distances again | raw stress, Stress-1, the stress decomposition as an aligned derivation, the Guttman transform | map, Shepard diagram |
 | `04-non-metric-mds.qmd` | Non-metric MDS | disparities and monotone regression, ties, Ekman's colours | the monotone constraint as a piecewise definition, stress with disparities | colour circle, Shepard diagram with a stepped fit |
 | `05-python.qmd` | MDS in Python | classical MDS with NumPy, SMACOF with scikit-learn, a map with plotnine | links to the equations of chapter 2 | map |
 
 Each chapter has at least one callout, such as a note on why road distances are not Euclidean.
+
+The chapter 2 heading ends in "(PCoA)", but the sidebar should not repeat the abbreviation. Its entry in `_quarto.yml` is written as `href` plus `text`, and Quarto uses that text, with the chapter number, in the sidebar, the previous and next links and the title bar on narrow screens. The page heading and the browser tab keep the full title. The file name and the `sec-classical-mds` ID keep the other name of the method, classical MDS, which the chapter introduction gives.
 
 ### Mathematics with Quarto's built-in features
 - Display equations use `$$ ... $$ {#eq-...}`, so Quarto numbers them by chapter and `@eq-...` links to them from any chapter.

@@ -7,11 +7,11 @@ The book SHALL include an Introduction to Multidimensional Scaling chapter that 
 - **WHEN** a reader opens the Introduction to Multidimensional Scaling chapter
 - **THEN** they see numbered definitions of a dissimilarity and a similarity, the Minkowski distance as a numbered equation and a figure that compares the unit circles of three Minkowski distances
 
-### Requirement: Classical MDS and Principal Coordinates chapter
-The book SHALL include a Classical MDS and Principal Coordinates chapter that states the Young and Householder theorem, derives the double-centred matrix of scalar products, lists the steps of classical scaling, applies them to road distances between European cities, explains the additive constant and relates classical MDS to principal coordinate analysis.
+### Requirement: Principal Coordinates Analysis chapter
+The book SHALL include a Principal Coordinates Analysis chapter that opens by naming classical multidimensional scaling as another name for the method, states the Young and Householder theorem, derives the double-centred matrix of scalar products, lists the steps of classical scaling, applies them to road distances between European cities, explains the additive constant and relates PCoA to principal component analysis.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Classical MDS and Principal Coordinates chapter
+- **WHEN** a reader opens the Principal Coordinates Analysis chapter
 - **THEN** the theorem is shown as a numbered theorem block, the eigenvalues are printed and plotted with the negative ones set apart and the cities are drawn as a labelled map
 
 #### Scenario: Reading the map
@@ -42,20 +42,20 @@ The samples SHALL show how Quarto typesets mathematics: inline maths, numbered d
 - **THEN** it is typeset as mathematics rather than raw TeX, with its number, such as (2.1), at the right
 
 #### Scenario: Reading a theorem
-- **WHEN** a reader views the theorem in the Classical MDS and Principal Coordinates chapter
+- **WHEN** a reader views the theorem in the Principal Coordinates Analysis chapter
 - **THEN** it opens with a bold label such as "Theorem 2.1" followed by its name, and its proof follows it as a separate block
 
 ## MODIFIED Requirements
 
 ### Requirement: Python chapter
-The book SHALL include an MDS in Python chapter that runs classical MDS step by step, runs metric MDS with an existing implementation and draws the resulting map, all executed with Python and without R. The chapter SHALL refer back to the equations of the Classical MDS and Principal Coordinates chapter. The distance data it uses SHALL ship with the template.
+The book SHALL include an MDS in Python chapter that runs classical MDS step by step, runs metric MDS with an existing implementation and draws the resulting map, all executed with Python and without R. The chapter SHALL refer back to the equations of the Principal Coordinates Analysis chapter. The distance data it uses SHALL ship with the template.
 
 #### Scenario: Reading the chapter
 - **WHEN** a reader opens the MDS in Python chapter
 - **THEN** a table of road distances, the classical and metric MDS configurations and a map drawn by Python are shown
 
 #### Scenario: Matching the R results
-- **WHEN** a reader compares the classical MDS coordinates printed in the Python chapter with those printed in the Classical MDS and Principal Coordinates chapter
+- **WHEN** a reader compares the classical MDS coordinates printed in the Python chapter with those printed in the Principal Coordinates Analysis chapter
 - **THEN** they agree to the printed precision
 
 #### Scenario: Data ships with the template
@@ -74,7 +74,7 @@ The samples SHALL include at least one cross-reference each to a figure, an equa
 - **THEN** the browser scrolls to that figure, and the figure shows the same number in its caption
 
 #### Scenario: Following a reference to another chapter
-- **WHEN** a reader clicks a reference in the MDS in Python chapter to an equation in the Classical MDS and Principal Coordinates chapter
+- **WHEN** a reader clicks a reference in the MDS in Python chapter to an equation in the Principal Coordinates Analysis chapter
 - **THEN** that chapter opens at the equation, which shows the same number as the link
 
 #### Scenario: No unresolved references
