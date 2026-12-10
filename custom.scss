@@ -4,13 +4,187 @@
 
 // Web fonts. This replaces the base theme's own font import. Set it to false
 // to stop loading fonts from Google and use only the system fallbacks below.
-$web-font-path: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Poppins:wght@500;600;700&display=swap";
+$web-font-path: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap";
 
+// Colours
 $primary: #4E11A8;
 $link-color: $primary;
+$book-muted: #6c757d;   // chapter and section numbers
+$book-code-bg: #f3f3f5; // code blocks and their output
 
+// Fonts
 $font-family-sans-serif: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $headings-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-family-monospace: "DM Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
+// Typography
+$line-height-base: 1.7;
+$headings-font-weight: 400;
+
+// Sidebar and table of contents
+$sidebar-fg: $primary;
+$sidebar-font-size: 1rem;
+$toc-color: $primary;
+$toc-font-size: 0.9rem;
+
+// Code
+$code-color: #343a40;
+$code-bg: $book-code-bg;
+$code-block-bg: $book-code-bg;
+
+// Footer
+$footer-bg: $primary;
+$footer-fg: #fff;
+$footer-font-size: 0.95em;
+
 /*-- scss:rules --*/
+
+// A thin brand bar across the top of every page
+body {
+  border-top: 4px solid $primary;
+}
+
+// Headings: regular weight, grey numbers and no rule under level 2
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: $headings-font-weight;
+}
+
+h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.chapter-number,
+.header-section-number {
+  color: $book-muted;
+}
+
+// Left sidebar: title, search, "Table of contents" label, chapters and a
+// source link, in that order. Quarto inserts the sidebar header above the
+// title, so on wide screens, where the sidebar is a flex column, the label is
+// moved below the search box.
+@include media-breakpoint-up(lg) {
+  #quarto-sidebar > * { order: 10; }
+  #quarto-sidebar > .sidebar-header { order: 1; }
+  #quarto-sidebar > div:has(> .sidebar-search) { order: 2; }
+  #quarto-sidebar > .quarto-sidebar-header { order: 3; }
+  #quarto-sidebar > .sidebar-menu-container { order: 4; }
+  #quarto-sidebar > .quarto-sidebar-footer { order: 5; }
+}
+
+.sidebar-title {
+  font-size: 1.4rem;
+}
+
+.sidebar-title a {
+  color: $primary;
+  font-family: $headings-font-family;
+}
+
+.sidebar-title .quarto-navigation-tool {
+  color: $book-muted;
+  font-size: 1rem;
+}
+
+.quarto-sidebar-header p {
+  margin: 1.5rem 0 0.25rem;
+}
+
+.sidebar-toc-label {
+  font-family: $headings-font-family;
+  font-size: 0.95rem;
+  color: $body-color;
+}
+
+#quarto-sidebar .sidebar-menu-container,
+#quarto-sidebar .sidebar-menu-container > ul {
+  margin-top: 0 !important;
+  padding-top: 0;
+}
+
+.sidebar-menu-container .sidebar-item-container .sidebar-link {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+.sidebar-item .chapter-number {
+  color: $book-muted;
+}
+
+.sidebar-link:hover .chapter-title,
+.sidebar-link:hover .menu-text {
+  text-decoration: underline;
+}
+
+.sidebar-link.active .chapter-title,
+.sidebar-link.active .menu-text {
+  font-weight: 700;
+}
+
+.quarto-sidebar-footer {
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid $gray-300;
+}
+
+.quarto-sidebar-footer p {
+  margin: 0;
+}
+
+// Source links in both sidebars use the link colour, underlined on hover
+.quarto-sidebar-footer a,
+.sidebar .toc-actions ul li a {
+  color: $primary;
+  text-decoration: none;
+}
+
+.quarto-sidebar-footer a:hover,
+.sidebar .toc-actions ul li a:hover {
+  text-decoration: underline;
+}
+
+.sidebar .toc-actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid $gray-300;
+}
+
+// Table of contents on the right
+#toc-title {
+  font-family: $headings-font-family;
+}
+
+#TOC .nav-link.active {
+  background-color: rgba($primary, 0.06);
+}
+
+// Code and its output share the same rounded grey box
+div.sourceCode,
+.cell-output pre {
+  border-radius: 0.375rem;
+}
+
+.cell-output pre {
+  background-color: $book-code-bg;
+  padding: 0.6em 0.8em;
+}
+
+// Previous and next links as raised cards
+.page-navigation .nav-page a {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.6rem rgba(0, 0, 0, 0.12);
+}
+
+.page-navigation .nav-page a:hover {
+  box-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.18);
+}
+
+// Footer links stay readable on the purple band
+.nav-footer a {
+  color: $footer-fg;
+  text-decoration: underline;
+}
