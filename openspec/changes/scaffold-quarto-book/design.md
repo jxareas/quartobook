@@ -49,6 +49,19 @@ Python packages are listed in `requirements.txt` (`jupyter`, `pandas`, `matplotl
 ### Theme: Bootstrap `cosmo` plus `custom.scss`
 `format: html: theme: [cosmo, custom.scss]`. `custom.scss` imports Lato, Poppins and DM Mono from Google Fonts and sets `$primary: #4E11A8`, `$link-color: $primary` and the three font-family variables, each with a system fallback stack. `cosmo` is a plain light base that doesn't fight the purple. Setting fonts through `mainfont` in YAML was rejected: it can't load web fonts and would split branding between two files.
 
+The fonts are loaded through cosmo's own `$web-font-path` variable instead of a separate `@import`, so the base theme's default font is never downloaded and an adopter can turn web fonts off by setting it to `false`.
+
+The rest of `custom.scss` restyles Quarto's defaults towards a calmer book layout: regular-weight headings with grey numbers, a looser line height, purple sidebar and table-of-contents links, output boxed like code, card-style previous and next links and a purple footer. These are rules on Quarto's existing classes, not template overrides, so they survive Quarto upgrades unless the class names change.
+
+### Left sidebar label and source link
+The "Table of contents" label and the "View book source" link come from the sidebar `header` and `footer` options under `book:`, so their text stays in `_quarto.yml`. Quarto 1.10 inserts the header above the book title. On screens 992 pixels and wider, where Quarto lays the sidebar out as a flex column, `custom.scss` uses CSS `order` to place the label between the search box and the chapter list. Below that width the sidebar is a slide-out menu and is left in Quarto's order.
+
+Alternatives considered:
+- **A CSS `::before` label.** Simpler, but the text would live in the theme file, where adopters would not look for it.
+- **A custom sidebar template.** Full control, but it copies Quarto internals that change between releases.
+
+The search placeholder is set with `language: search-text-placeholder`, which Quarto leaves empty by default.
+
 ### Numbered chapter files and `datasets/`
 Chapter files carry numeric prefixes (`01-introduction-r.qmd` and so on) and data lives in `datasets/`. Chapter order comes from the `chapters:` list in `_quarto.yml`, so the prefixes don't control the book. They keep files sorted in editors and file explorers in the same order the reader sees them. Quarto's default of unprefixed names was rejected because the file list and the book order drift apart as chapters are added.
 

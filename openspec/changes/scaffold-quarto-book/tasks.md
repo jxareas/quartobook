@@ -40,3 +40,9 @@ The sample text and dataset are adapted from the `master` branch of https://gith
 
 - [x] 6.1 Rewrite `README.md` with what QuartoBook is, prerequisites and install commands (Quarto 1.10 or later, R 4.6 with its packages, Python 3.14 with `requirements.txt`), preview and render commands, the files to edit when starting a new book (`_quarto.yml`, `custom.scss`, `_common.R`, chapter files), how to drop the Python chapter, a note to render before committing, and the repository layout. Verify that every command in it matches the ones used in this task list
 - [x] 6.2 Run `openspec validate scaffold-quarto-book --strict`, and verify that it passes
+
+## 7. Theme polish
+
+- [x] 7.1 Restyle headings, body line height, code output, right sidebar, previous and next links and add a purple footer in `custom.scss` and `_quarto.yml`, and verify in a desktop screenshot that each matches the `book-theme` spec
+- [x] 7.2 Add the "Table of contents" sidebar header, "View book source" sidebar footer and "Search" placeholder, order the left sidebar with CSS on wide screens, and verify in a desktop screenshot that the sidebar matches the `book-theme` spec and in a 600 pixel screenshot that the page fits without horizontal scrolling
+- [x] 7.3 Run `quarto render` and `openspec validate scaffold-quarto-book --strict`, and verify that both pass with no warnings
