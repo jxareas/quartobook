@@ -1,0 +1,52 @@
+# Renders the book and publishes it to GitHub Pages on every push to master.
+# Pull requests only render it, to catch a broken build before merging.
+#
+# The R and Python results are committed in _freeze/, so the runner needs
+# only Quarto. Render the book locally after changing any code so that
+# _freeze/ stays current.
+
+name: Publish book
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18
+
+      - name: Render book
+        run: quarto render
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _book
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
