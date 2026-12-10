@@ -1,0 +1,14 @@
+<script>
+  // link-external-newwindow opens external links in a new tab, but Quarto
+  // leaves out "Edit this page", "View source" and the sidebar GitHub icon.
+  // Open those in a new tab too. The page footer comes after this script, so
+  // wait until the whole page has loaded.
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("a.toc-action, a.quarto-navigation-tool").forEach((link) => {
+      if (link.hostname && link.hostname !== window.location.hostname) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+    });
+  });
+</script>
