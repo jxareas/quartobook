@@ -70,7 +70,7 @@ Previous and next chapter links SHALL be shown at the bottom of each page as pla
 
 #### Scenario: Reaching the end of a chapter
 - **WHEN** a reader scrolls to the bottom of the Principal coordinates analysis chapter
-- **THEN** they see underlined links to Multidimensional scaling and Metric MDS, followed by a black footer reading "QuartoBook was written by Jonathan Areas." and "Built with Quarto."
+- **THEN** they see underlined links to Multidimensional scaling and Metric MDS, followed by a black footer reading "QuartoBook was written by Jonathan Areas as a template for Quarto books in R and Python. The chapters are samples." and "Built with Quarto."
 
 ### Requirement: Branding lives in one place
 All colour, font and layout styling of the pages SHALL be defined in a single theme file, separate from the book's content and main configuration. The look of R figures SHALL be set once in the shared R setup file, not in each chapter. Text that appears in the interface, such as the footer, sidebar labels and the search placeholder, SHALL be set in the main configuration file.
