@@ -2,7 +2,7 @@
 jupyter: python3
 ---
 
-# Applied MDS in Python {#sec-python}
+# Applied multidimensional scaling in Python {#sec-python}
 
 This chapter runs on Python through Jupyter. It contains only Python code and sets `jupyter: python3` at the top, so Quarto renders it without R.
 

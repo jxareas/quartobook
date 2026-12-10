@@ -7,9 +7,9 @@ The book SHALL present its pages in this order: an unnumbered Preface, then the 
 - **WHEN** a reader opens the rendered book
 - **THEN** the sidebar lists Preface, 1 Multidimensional scaling, 2 Principal coordinates analysis, 3 Metric MDS, 4 Non-metric MDS, 5 Applied MDS in Python and References, in that order
 
-#### Scenario: Short label for the Principal coordinates analysis chapter
-- **WHEN** a reader opens the Principal coordinates analysis chapter
-- **THEN** its heading reads "2 Principal coordinates analysis (PCoA)", while the sidebar, the previous and next links on neighbouring pages and the page title bar on narrow screens read "2 Principal coordinates analysis"
+#### Scenario: Short labels for chapters with long headings
+- **WHEN** a reader opens chapter 2, 3, 4 or 5
+- **THEN** the headings read "2 Principal coordinates analysis (PCoA)", "3 Metric multidimensional scaling", "4 Non-metric multidimensional scaling" and "5 Applied multidimensional scaling in Python", while the sidebar, the previous and next links on neighbouring pages and the page title bar on narrow screens use the short labels from the sidebar order
 
 #### Scenario: Page navigation
 - **WHEN** a reader is on a chapter page

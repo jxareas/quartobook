@@ -22,12 +22,16 @@ book:
   chapters:
     - index.qmd
     - 01-introduction.qmd
-    # The chapter heading ends in "(PCoA)", which the sidebar leaves out.
+    # `text` sets a shorter label for the sidebar and the previous and next
+    # links. The chapter heading keeps the full title.
     - href: 02-classical-mds.qmd
       text: "Principal coordinates analysis"
-    - 03-metric-mds.qmd
-    - 04-non-metric-mds.qmd
-    - 05-python.qmd
+    - href: 03-metric-mds.qmd
+      text: "Metric MDS"
+    - href: 04-non-metric-mds.qmd
+      text: "Non-metric MDS"
+    - href: 05-python.qmd
+      text: "Applied MDS in Python"
     - references.qmd
 
 bibliography: references.bib
