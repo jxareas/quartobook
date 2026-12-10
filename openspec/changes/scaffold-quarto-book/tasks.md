@@ -29,12 +29,12 @@ The sample text and dataset are adapted from the `master` branch of https://gith
 
 ## 5. Whole-book checks
 
-- [ ] 5.1 Run `quarto render` at the root, and verify that it finishes without errors or warnings, that `_book/` contains index, chapter and references pages, and that searching `_book/` for `?@` finds nothing
-- [ ] 5.2 Record hashes of every file under `_freeze/`, run `quarto render` again without changes, and verify the hashes are unchanged and the log shows no code execution
-- [ ] 5.3 Run `quarto render` with `QUARTO_R` and `QUARTO_PYTHON` set to a path that does not exist, and verify that the book still renders from the stored results
-- [ ] 5.4 Temporarily remove `04-python.qmd` from the chapter list, render with `QUARTO_PYTHON` set to a path that does not exist, verify success, then restore the entry
-- [ ] 5.5 In `quarto preview`, check the sidebar order, `#4E11A8` links, the three fonts, the code copy button, the edit link on the Linear Regression page, search results for "regression", clicking a figure reference and a citation, and live reload after editing a chapter
-- [ ] 5.6 Run `git status` after rendering, and verify that `_book/`, `.quarto/` and `*.quarto_ipynb` are absent while `_freeze/` changes are listed
+- [x] 5.1 Run `quarto render` at the root, and verify that it finishes without errors or warnings, that `_book/` contains index, chapter and references pages, and that searching `_book/` for `?@` finds nothing
+- [x] 5.2 Record hashes of every file under `_freeze/`, run `quarto render` again without changes, and verify the hashes are unchanged and the log shows no code execution
+- [x] 5.3 Run `quarto render` with R and Python made unusable (`R_LIBS_USER` set to an empty folder so knitr is missing, and `PYTHONHOME` set to a path that does not exist), and verify that the book still renders from the stored results. `QUARTO_R` and `QUARTO_PYTHON` are not enough for this check, because Quarto falls back to finding R and Python on its own
+- [x] 5.4 Temporarily set aside `04-python.qmd` and `_freeze/`, remove the chapter from the chapter list and its bullet from the Preface, render with `PYTHONHOME` set to a path that does not exist, verify the render succeeds with no warnings, then restore all four
+- [x] 5.5 In `quarto preview`, check the sidebar order, `#4E11A8` links, the three fonts, the code copy button, the edit link on the Linear Regression page, search results for "regression", clicking a figure reference and a citation, and live reload after editing a chapter
+- [x] 5.6 Run `git status` after rendering, and verify that `_book/`, `.quarto/` and `*.quarto_ipynb` are absent while `_freeze/` changes are listed
 
 ## 6. Documentation
 

@@ -44,8 +44,8 @@ The book SHALL include a Python with Jupyter chapter that loads the same Boston 
 - **THEN** the dataset summary and the plot produced by Python are shown
 
 #### Scenario: Removing the chapter
-- **WHEN** an adopter who does not use Python deletes the chapter file and its entry in the chapter list
-- **THEN** the book renders without errors and Python is no longer needed
+- **WHEN** an adopter who does not use Python deletes the chapter file, its entry in the chapter list and its bullet in the Preface
+- **THEN** the book renders without errors or warnings and Python is no longer needed
 
 ### Requirement: Cross-references
 The samples SHALL include at least one cross-reference each to a figure, an equation and a section, and each SHALL render as a numbered link to its target.
