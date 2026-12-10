@@ -6,7 +6,7 @@ What is available today:
 
 - R 4.6 with ggplot2 4.0.5. Since ggplot2 4.0, complete themes take an `ink` argument, and geoms take their default colour from it. `smacof` 2.1-7 and `ggrepel` 0.9.8 are on CRAN but not installed.
 - Python 3.14 with NumPy, pandas and matplotlib. scikit-learn 1.10.0, plotnine 0.15.9 and adjustText 1.4.0 publish wheels that install on Python 3.14 but are not installed.
-- R's `eurodist` holds road distances in kilometres between 21 European cities, taken from Crystal (1990). Its classical solution has 11 positive and 9 negative eigenvalues, so the distances are not Euclidean. The first two dimensions give a goodness of fit of 0.87. That makes it a good example for both the classical solution and the additive constant.
+- R's `eurodist` holds road distances in kilometres between 21 European cities, taken from Crystal (1990). Its classical solution has 11 positive and 9 negative eigenvalues, so the distances are not Euclidean. The first two eigenvalues make up 75% of the sum of the absolute eigenvalues and 87% of the sum of the positive ones. That makes it a good example for both the classical solution and the additive constant.
 - `smacof` includes `ekman`, Ekman's (1954) similarities between 14 colours named by their wavelength, from 434 to 674 nm.
 
 ## Goals / Non-Goals
@@ -80,7 +80,9 @@ Alternatives considered:
 - `cmdscale()` is deterministic, and `smacofSym()` starts from the classical solution by default, so the R fits give the same result every time.
 - ggrepel nudges labels at random, so every call gets a fixed `seed`.
 - scikit-learn 1.10's `MDS` starts from the classical solution by default, but earlier releases started from random configurations. The chapter states `init`, `n_init`, `random_state`, `metric_mds` and `metric="precomputed"` explicitly, so the fit does not change with the release and no warnings reach the output. Without `metric="precomputed"`, scikit-learn treats the rows of a distance matrix as data points and warns.
+- adjustText stops after one second when given no limit, so the Python map came out differently from run to run and from machine to machine. The chapter passes `iter_lim` instead, which makes the label layout depend only on the data.
 - The `set.seed()` call in `_common.R` stays for any other random draws.
+- Jupyter gives each cell a new random ID on every run, so re-rendering the Python chapter changes those IDs in its stored results even when the output is identical. This is harmless and left as is.
 
 ### Bibliography
 `references.bib` keeps `wickham2016ggplot2` and drops the four entries that only the old chapters cited, since Quarto lists only cited works. New entries:

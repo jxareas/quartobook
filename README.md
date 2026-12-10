@@ -46,7 +46,7 @@ quarto preview   # serve the book locally and reload the browser when you save a
 quarto render    # build the whole book into _book/
 ```
 
-To render a single chapter, pass its file name, for example `quarto render 02-classical-mds.qmd`. Rendering a single chapter always runs its code.
+To render a single chapter, pass its file name, for example `quarto render 02-classical-mds.qmd`. Rendering a single chapter always runs its code. Links to other chapters resolve from an index that Quarto builds during a full render and keeps in the ignored `.quarto/` folder, so on a fresh clone run `quarto render` once before rendering single chapters.
 
 `execute: freeze: auto` in `_quarto.yml` re-runs a chapter only when its source changes and stores the results in `_freeze/`. Commit `_freeze/` together with the chapter changes that produced it, and render before you commit so the two stay in sync. `_book/` is build output and is ignored by git.
 
