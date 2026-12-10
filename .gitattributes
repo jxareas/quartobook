@@ -47,6 +47,8 @@ Justfile text eol=lf
 *.Rmd linguist-language=R linguist-detectable
 Justfile linguist-detectable=false
 *.tex linguist-detectable=false
+*.scss linguist-detectable=false
+*.bib linguist-detectable=false
 
 # Quarto book sources use LF line endings
 *.qmd text eol=lf
