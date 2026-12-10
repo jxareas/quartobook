@@ -4,3 +4,110 @@
 #| include: false
 source("_common.R")
 ```
+
+Many dissimilarities are judgements: ratings, rankings or how often two things are confused. Their numbers carry an order but not a scale, so asking a map to reproduce them exactly asks too much. Non-metric MDS asks only that the map keep their order [@kruskal1964multidimensional; @kruskal1964nonmetric].
+
+## Disparities and monotone regression {#sec-disparities}
+
+Non-metric MDS replaces $f(\delta_{ij})$ in @eq-raw-stress with disparities $\hat{d}_{ij}$, numbers chosen freely except that they must keep the order of the dissimilarities:
+
+$$
+\delta_{ij} < \delta_{kl} \quad\Longrightarrow\quad \hat{d}_{ij} \le \hat{d}_{kl}.
+$$ {#eq-monotone-constraint}
+
+Stress is now minimised over both the configuration and the disparities. Without a constraint on their size, shrinking everything towards zero would drive stress to zero, so `smacof` fixes their sum of squares:
+
+$$
+\sigma(\mathbf{X}, \hat{\mathbf{d}}) = \sum_{i<j} w_{ij} \left( \hat{d}_{ij} - d_{ij}(\mathbf{X}) \right)^2
+\quad\text{subject to}\quad
+\sum_{i<j} w_{ij}\, \hat{d}_{ij}^2 = \frac{n(n-1)}{2}.
+$$ {#eq-nonmetric-stress}
+
+SMACOF alternates two steps. With the disparities fixed, it moves the configuration with the Guttman transform (@eq-guttman-transform). With the configuration fixed, it finds the disparities closest to the current distances that still satisfy @eq-monotone-constraint, a problem called monotone regression. The pool-adjacent-violators algorithm solves it in one pass: sort the pairs by dissimilarity, walk through their distances, and whenever a value is smaller than the one before it, replace both by their mean, merging backwards until the sequence no longer decreases. The result is a step function of the dissimilarities.
+
+## Ties {#sec-ties}
+
+@eq-monotone-constraint says nothing about pairs with equal dissimilarities. Kruskal described two ways to treat them:
+
+$$
+\delta_{ij} = \delta_{kl} \quad\Longrightarrow\quad
+\begin{cases}
+\text{no constraint on } \hat{d}_{ij} \text{ and } \hat{d}_{kl}, & \text{primary approach,} \\
+\hat{d}_{ij} = \hat{d}_{kl}, & \text{secondary approach.}
+\end{cases}
+$$ {#eq-ties}
+
+The primary approach treats a tie as missing information about order, and with fewer constraints it fits at least as well. The secondary approach treats a tie as a real equality. `smacof` uses the primary approach unless told otherwise with `ties = "secondary"`.
+
+## Ekman's colours {#sec-ekman}
+
+@ekman1954dimensions asked 31 people to rate the similarity of every pair of 14 colours on a scale from 0 (no similarity) to 4 (identical). The colours are named by their wavelength in nanometres, from 434 (violet) to 674 (red). The `smacof` package includes the mean ratings divided by four, and subtracting them from one turns them into dissimilarities:
+
+```{r}
+colour_diss <- sim2diss(ekman, method = 1, to.dist = TRUE)
+fit <- smacofSym(colour_diss, ndim = 2, type = "ordinal", principal = TRUE)
+fit
+```
+
+A Stress-1 of `r round(fit$stress, 3)` is excellent on Kruskal's scale. @fig-ekman-circle draws each colour in an approximation of its own hue, worked out by a short helper you can open below.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show the wavelength helper"
+# Approximate display colour for a wavelength in nanometres: red, green and
+# blue rise and fall linearly between fixed points of the visible spectrum,
+# after a widely used approximation by Dan Bruton.
+wavelength_colour <- function(nm) {
+  knots <- c(380, 440, 490, 510, 580, 645, 780)
+  red <- approx(knots, c(1, 0, 0, 0, 1, 1, 1), nm)$y
+  green <- approx(knots, c(0, 0, 1, 1, 1, 0, 0), nm)$y
+  blue <- approx(knots, c(1, 1, 1, 0, 0, 0, 0), nm)$y
+  rgb(red^0.8, green^0.8, blue^0.8)
+}
+```
+
+```{r}
+#| label: fig-ekman-circle
+#| fig-cap: "Ordinal MDS of Ekman's colour similarities. The colours fall on a circle in order of wavelength, with the violet and red ends bending towards each other. Point colours approximate each wavelength."
+#| fig-width: 6
+#| fig-height: 5.5
+colours <- data.frame(
+  wavelength = as.numeric(rownames(fit$conf)),
+  x = fit$conf[, 1],
+  y = fit$conf[, 2]
+)
+colours$fill <- wavelength_colour(colours$wavelength)
+
+ggplot(colours, aes(x, y)) +
+  geom_point(
+    aes(fill = fill),
+    shape = 21, size = 5, stroke = 0.4, colour = book_ink
+  ) +
+  geom_text_repel(
+    aes(label = paste(wavelength, "nm")),
+    size = 3.4, seed = 2026, point.padding = 0.6
+  ) +
+  scale_fill_identity() +
+  coord_equal() +
+  labs(x = "Dimension 1", y = "Dimension 2")
+```
+
+The result is the colour circle of colour theory, recovered from nothing but similarity ratings: hue changes smoothly around it, and the violet end of the spectrum bends round towards the red end. The Shepard diagram in @fig-ekman-shepard shows the fitted disparities as a step function.
+
+```{r}
+#| label: fig-ekman-shepard
+#| fig-cap: "Shepard diagram of the ordinal fit. Grey points are pairs of colours and the steps are the disparities from monotone regression."
+#| fig-width: 6
+#| fig-height: 4.5
+shepard <- data.frame(
+  dissimilarity = as.vector(fit$delta),
+  distance = as.vector(fit$confdist),
+  disparity = as.vector(fit$dhat)
+)
+shepard <- shepard[order(shepard$dissimilarity), ]
+
+ggplot(shepard, aes(dissimilarity, distance)) +
+  geom_point(colour = book_muted, size = 1.4, alpha = 0.8) +
+  geom_step(aes(y = disparity), linewidth = 0.6) +
+  labs(x = "Dissimilarity (one minus similarity)", y = "Distance on the map")
+```
