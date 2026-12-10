@@ -1,0 +1,15 @@
+{
+  "hash": "2aae79779b5bd0f7039f3119762eac03",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Non-metric MDS {#sec-non-metric-mds}\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

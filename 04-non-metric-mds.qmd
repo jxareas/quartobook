@@ -1,0 +1,6 @@
+# Non-metric MDS {#sec-non-metric-mds}
+
+```{r}
+#| include: false
+source("_common.R")
+```

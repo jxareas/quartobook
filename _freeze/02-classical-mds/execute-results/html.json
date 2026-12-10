@@ -1,0 +1,15 @@
+{
+  "hash": "25e0478ed94ad9fdd4644b817ada7e15",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Classical MDS and Principal Coordinates {#sec-classical-mds}\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

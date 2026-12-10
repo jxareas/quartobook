@@ -1,0 +1,6 @@
+# Introduction to Multidimensional Scaling {#sec-introduction}
+
+```{r}
+#| include: false
+source("_common.R")
+```

@@ -1,0 +1,6 @@
+# Metric MDS {#sec-metric-mds}
+
+```{r}
+#| include: false
+source("_common.R")
+```

@@ -1,0 +1,12 @@
+{
+  "hash": "7990a35feba1a72639d9a8d981f32a75",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\njupyter: python3\n---\n\n# MDS in Python {#sec-python}\n\n",
+    "supporting": [
+      "05-python_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

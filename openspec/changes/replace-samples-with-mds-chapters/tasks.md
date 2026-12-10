@@ -1,14 +1,14 @@
 ## 1. Prerequisites
 
-- [ ] 1.1 Install the R packages `smacof` and `ggrepel`, and verify that `packageVersion()` reports at least 2.1-7 and 0.9.8
-- [ ] 1.2 Add `scikit-learn`, `plotnine` and `adjustText` to `requirements.txt`, install it with `pip install -r requirements.txt`, and verify that all three import on Python 3.14 and that `quarto check jupyter` still reports a `python3` kernel
+- [x] 1.1 Install the R packages `smacof` and `ggrepel`, and verify that `packageVersion()` reports at least 2.1-7 and 0.9.8
+- [x] 1.2 Add `scikit-learn`, `plotnine` and `adjustText` to `requirements.txt`, install it with `pip install -r requirements.txt`, and verify that all three import on Python 3.14 and that `quarto check jupyter` still reports a `python3` kernel
 
 ## 2. Shared setup, data and book skeleton
 
-- [ ] 2.1 Update `_common.R` to load `smacof` and `ggrepel` and set `theme_set(theme_classic(ink = "#1a1a1a"))` with a comment naming `$book-ink` in `custom.scss`, and add the matching comment in `custom.scss`. Verify that `Rscript -e 'source("_common.R")'` runs without errors and that a test `geom_point()` built with `ggplot_build()` has colour `#1a1a1a`
-- [ ] 2.2 Write `datasets/eurodist.csv` once with `write.csv(as.matrix(eurodist), "datasets/eurodist.csv")`, and verify that pandas reads it with `index_col=0` as a symmetric 21 by 21 table with a zero diagonal that matches `as.matrix(eurodist)`
-- [ ] 2.3 Rewrite `references.bib` with `wickham2016ggplot2` and the entries listed in design.md, each checked against the publisher's record with a DOI where one exists, and verify that every entry has an author, title and year
-- [ ] 2.4 Swap the samples: delete the four old chapter files, their `_freeze/` folders and `datasets/Boston.csv`; add the five chapter files from design.md as stubs with a title, a `sec-` ID and, for R chapters, the hidden setup chunk; set the chapter list in `_quarto.yml`; and rewrite the Preface bullets to reference the new chapters. Verify that `quarto render` succeeds with no warnings and that the sidebar order matches the `book-project` spec
+- [x] 2.1 Update `_common.R` to load `smacof` and `ggrepel` and set `theme_set(theme_classic(ink = "#1a1a1a"))` with a comment naming `$book-ink` in `custom.scss`, and add the matching comment in `custom.scss`. Verify that `Rscript -e 'source("_common.R")'` runs without errors and that a test `geom_point()` built with `ggplot_build()` has colour `#1a1a1a`
+- [x] 2.2 Write `datasets/eurodist.csv` once with `write.csv(as.matrix(eurodist), "datasets/eurodist.csv")`, and verify that pandas reads it with `index_col=0` as a symmetric 21 by 21 table with a zero diagonal that matches `as.matrix(eurodist)`
+- [x] 2.3 Rewrite `references.bib` with `wickham2016ggplot2` and the entries listed in design.md, each checked against the publisher's record with a DOI where one exists, and verify that every entry has an author, title and year
+- [x] 2.4 Swap the samples: delete the four old chapter files, their `_freeze/` folders and `datasets/Boston.csv`; add the five chapter files from design.md as stubs with a title, a `sec-` ID and, for R chapters, the hidden setup chunk; set the chapter list in `_quarto.yml`; and rewrite the Preface bullets to reference the new chapters. Verify that `quarto render` succeeds with no warnings and that the sidebar order matches the `book-project` spec
 
 ## 3. Chapters
 

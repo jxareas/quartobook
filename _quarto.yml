@@ -21,10 +21,11 @@ book:
     right: "Built with [Quarto](https://quarto.org)."
   chapters:
     - index.qmd
-    - 01-introduction-r.qmd
-    - 02-descriptive-statistics.qmd
-    - 03-linear-regression.qmd
-    - 04-python.qmd
+    - 01-introduction.qmd
+    - 02-classical-mds.qmd
+    - 03-metric-mds.qmd
+    - 04-non-metric-mds.qmd
+    - 05-python.qmd
     - references.qmd
 
 bibliography: references.bib

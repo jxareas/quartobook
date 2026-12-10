@@ -1,0 +1,6 @@
+# Classical MDS and Principal Coordinates {#sec-classical-mds}
+
+```{r}
+#| include: false
+source("_common.R")
+```

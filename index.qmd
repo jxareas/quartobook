@@ -2,11 +2,12 @@
 
 QuartoBook is a [Quarto](https://quarto.org) book template for R and Python. Copy the repository, replace the sample chapters with your own and keep everything else: the theme, shared setup, citations, cross-references and stored results already work.
 
-The chapters that follow are samples. They show how a finished book looks and how to use the features a book needs:
+The chapters that follow are samples: a short introduction to multidimensional scaling (MDS), a family of methods that turns a table of distances into a map. The topic was chosen because every chapter needs both equations and figures. Together they show how a finished book looks and how to use the features a book needs:
 
-- @sec-introduction-r runs basic R code and draws a base R plot.
-- @sec-descriptive-statistics summarises a dataset and plots it with `ggplot2`, with numbered figures and citations.
-- @sec-linear-regression fits regression models, with a numbered equation and links between sections.
-- @sec-python runs Python through Jupyter, with no R involved.
+- @sec-introduction defines dissimilarities and distances, with numbered definitions, an equation and a figure.
+- @sec-classical-mds rebuilds a map of Europe from road distances, with a theorem and its proof, matrices and printed output.
+- @sec-metric-mds fits the same map by minimising stress, with a multi-line derivation, citations and a Shepard diagram.
+- @sec-non-metric-mds uses only the order of the data, with a piecewise definition, folded code and the one figure in colour.
+- @sec-python repeats the classical solution in Python through Jupyter, with links back to the equations of @sec-classical-mds and no R involved.
 
 Delete or rewrite them when you start your own book. The README lists the files to edit.

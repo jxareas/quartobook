@@ -79,7 +79,7 @@ Alternatives considered:
 ### Reproducibility
 - `cmdscale()` is deterministic, and `smacofSym()` starts from the classical solution by default, so the R fits give the same result every time.
 - ggrepel nudges labels at random, so every call gets a fixed `seed`.
-- scikit-learn's `MDS` starts from random configurations. The chapter passes a fixed `random_state` and states explicitly every argument whose default has changed in recent releases, which also keeps deprecation warnings out of the output.
+- scikit-learn 1.10's `MDS` starts from the classical solution by default, but earlier releases started from random configurations. The chapter states `init`, `n_init`, `random_state`, `metric_mds` and `metric="precomputed"` explicitly, so the fit does not change with the release and no warnings reach the output. Without `metric="precomputed"`, scikit-learn treats the rows of a distance matrix as data points and warns.
 - The `set.seed()` call in `_common.R` stays for any other random draws.
 
 ### Bibliography

@@ -1,0 +1,15 @@
+{
+  "hash": "2a0456fc115b7490dd854f49d9ea2d38",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Introduction to Multidimensional Scaling {#sec-introduction}\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
