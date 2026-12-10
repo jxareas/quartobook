@@ -1,0 +1,12 @@
+# Preface {.unnumbered}
+
+QuartoBook is a [Quarto](https://quarto.org) book template for R and Python. Copy the repository, replace the sample chapters with your own and keep everything else: the theme, shared setup, citations, cross-references and stored results already work.
+
+The chapters that follow are samples. They show how a finished book looks and how to use the features a book needs:
+
+- @sec-introduction-r runs basic R code and draws a base R plot.
+- @sec-descriptive-statistics summarises a dataset and plots it with `ggplot2`, with numbered figures and citations.
+- @sec-linear-regression fits regression models, with a numbered equation and links between sections.
+- @sec-python runs Python through Jupyter, with no R involved.
+
+Delete or rewrite them when you start your own book. The README lists the files to edit.

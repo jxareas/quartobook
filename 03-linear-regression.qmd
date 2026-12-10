@@ -1,0 +1,124 @@
+# Linear Regression {#sec-linear-regression}
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## Definition
+
+Suppose that a random sample of size $n$ is drawn from a population, and measurements $(x_{i1}, x_{i2}, \dots, x_{ik}, y_i)$, where $i = 1, \dots, n$, are obtained on the $n$ individuals.
+
+The random variables $x_{i1}, x_{i2}, \dots, x_{ik}$ are commonly termed *predictor variables* (or simply, predictors). Depending on the field of application, they may also be called *independent variables*, *regressors*, *features*, *covariates* or *explanatory variables*.
+
+The $y_i$ variable is called the *response variable* (or simply, response). Other terms include *target variable*, *variate*, *dependent variable* or *outcome variable*.
+
+The linear regression model represents a relation between the response variable $y$ and the predictor variables $x_1, x_2, \dots, x_k$ (with lowercase notation for simplicity), of the form:
+
+$$
+y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k + \epsilon
+$$ {#eq-linear-model}
+
+where $\beta_0, \dots, \beta_k$ are constant *regression coefficients* and $\epsilon$ is a random error term that follows a normal distribution with mean zero and constant variance $\sigma^2$. That is, $\epsilon \sim N(0, \sigma^2)$. The random errors are also assumed to be independent for different individuals of the sample.
+
+The parameters of the model, $\beta_0, \dots, \beta_k$ and the variance $\sigma^2$, are unknown and have to be estimated from the sample data.
+
+The relationship between the predictors and the response is not necessarily linear, as polynomial or interaction terms may be included, but it is necessarily linear in the coefficients. That is, the relationship is modelled as a linear combination of the parameters.
+
+In the linear regression model, the response variable $y$ has a normal distribution with mean:
+
+$$
+\mathbb{E}(y \mid x) = \beta_0 + \beta_1 x_1 + \dots + \beta_k x_k
+$$
+
+## Simple linear regression {#sec-simple-linear-regression}
+
+Simple linear regression is the special case of @eq-linear-model with a single predictor. It estimates the relationship between one independent variable and one dependent variable using a straight line. Both variables should be quantitative.
+
+For this example, we use the `Boston` dataset [@harrison1978hedonic], which records 506 census tracts in Boston, and follow the walkthrough in @james2021islr. We will predict `medv`, the median house value, using the `lstat` predictor, the percentage of households with low socioeconomic status.
+
+```{r}
+df <- read.csv("datasets/Boston.csv")
+head(df)
+```
+
+We start by using the `lm()` function to fit a simple linear regression model, with `medv` as the response and `lstat` as the predictor. The basic syntax is `lm(y ~ x, data)`, where `y` is the response, `x` is the predictor and `data` is the data frame that holds both variables.
+
+```{r}
+linear_reg <- lm(formula = medv ~ lstat, data = df)
+```
+
+Typing the name of the model prints some basic information about it:
+
+```{r}
+linear_reg
+```
+
+For more detail, we use `summary(linear_reg)`. This gives us p-values and standard errors for the coefficients, as well as the $R^2$ statistic and $F$-statistic for the model.
+
+```{r}
+summary(linear_reg)
+```
+
+@fig-simple-regression plots the fitted line with `ggplot2`.
+
+```{r}
+#| label: fig-simple-regression
+#| fig-cap: "Median house value against `lstat`, with the simple linear regression line"
+ggplot(data = df,
+       mapping = aes(x = lstat,
+                     y = medv,
+                     col = medv)) +
+  geom_point() +
+  geom_smooth(method = lm, formula = y ~ x, col = "red") +
+  guides(col = "none")
+```
+
+## Polynomial regression {#sec-polynomial-regression}
+
+We can also fit a polynomial regression model with the `poly()` function, whose first argument is the variable and second is the degree of the polynomial.
+
+```{r}
+polynomial_reg <- lm(formula = medv ~ poly(lstat, 2), data = df)
+polynomial_reg
+```
+
+The `summary()` function prints the details of this model too:
+
+```{r}
+summary(polynomial_reg)
+```
+
+@fig-polynomial-regression shows how the curve follows the data more closely than the straight line in @fig-simple-regression.
+
+```{r}
+#| label: fig-polynomial-regression
+#| fig-cap: "Median house value against `lstat`, with a degree 2 polynomial fit"
+ggplot(data = df,
+       mapping = aes(x = lstat,
+                     y = medv,
+                     col = medv)) +
+  geom_point(col = "red") +
+  geom_smooth(method = lm, formula = y ~ poly(x, 2), col = "green") +
+  guides(col = "none")
+```
+
+## Multiple linear regression {#sec-multiple-linear-regression}
+
+We continue with the `Boston` data from @sec-simple-linear-regression, now predicting `medv` from two predictors: `lstat` and `age`, the average age of the houses. This fits @eq-linear-model with $k = 2$.
+
+To fit a multiple linear regression model by least squares, we again use `lm()`. The syntax `lm(y ~ x1 + x2 + x3)` fits a model with three predictors, $x_1$, $x_2$ and $x_3$. The `summary()` function now prints the coefficients for every predictor.
+
+```{r}
+linear_reg <- lm(medv ~ lstat + age, data = df)
+summary(linear_reg)
+```
+
+The `Boston` data has 12 predictors besides `medv`, so typing all of them would be cumbersome. Instead, we can use this shorthand:
+
+```{r}
+linear_reg <- lm(medv ~ ., data = df)
+summary(linear_reg)
+```
+
+The `.` stands for every column other than the response. It is part of the symbolic notation for describing models introduced by @wilkinson1973symbolic, which R uses for its formulas and which statistical libraries in Python and MATLAB also follow.

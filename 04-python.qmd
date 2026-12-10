@@ -1,0 +1,40 @@
+---
+jupyter: python3
+---
+
+# Python with Jupyter {#sec-python}
+
+This chapter runs on Python through Jupyter. It contains only Python code and sets `jupyter: python3` at the top, so Quarto renders it without R. If your book does not use Python, delete this file and its line in `_quarto.yml`.
+
+We load the same Boston housing data used in @sec-linear-regression, this time with pandas:
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+boston = pd.read_csv("datasets/Boston.csv")
+boston.head()
+```
+
+Summary statistics for the response and two predictors:
+
+```{python}
+boston[["lstat", "rm", "medv"]].describe()
+```
+
+@fig-python-lstat-medv repeats the simple linear regression from @sec-simple-linear-regression, fitting the line with NumPy and drawing it with matplotlib.
+
+```{python}
+#| label: fig-python-lstat-medv
+#| fig-cap: "Median home value against lower-status share, with a least squares line"
+slope, intercept = np.polyfit(boston["lstat"], boston["medv"], deg=1)
+grid = np.linspace(boston["lstat"].min(), boston["lstat"].max(), 100)
+
+fig, ax = plt.subplots()
+ax.scatter(boston["lstat"], boston["medv"], s=12, alpha=0.6, color="#4E11A8")
+ax.plot(grid, intercept + slope * grid, color="red")
+ax.set_xlabel("lstat (lower-status share of the population, %)")
+ax.set_ylabel("medv (median home value, thousands of USD)")
+plt.show()
+```
