@@ -93,6 +93,7 @@ If your book does not use Python, delete `04-python.qmd`, its line in `_quarto.y
 ├── _quarto.yml                   # book configuration
 ├── _common.R                     # shared setup for R chapters
 ├── custom.scss                   # theme: colour and fonts
+├── _external-links.html          # opens GitHub links in a new tab
 ├── index.qmd                     # Preface
 ├── 01-introduction-r.qmd         # sample chapters
 ├── 02-descriptive-statistics.qmd
