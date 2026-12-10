@@ -1,7 +1,7 @@
 ## 1. Prerequisites
 
-- [ ] 1.1 Install the R packages `knitr`, `rmarkdown` and `ggplot2`, and verify that `quarto check knitr` reports versions for both `knitr` and `rmarkdown`
-- [ ] 1.2 Add `requirements.txt` listing `jupyter`, `pandas` and `matplotlib`, install it with `pip install -r requirements.txt`, and verify that `quarto check jupyter` reports Jupyter and a `python3` kernel
+- [x] 1.1 Install the R packages `knitr`, `rmarkdown` and `ggplot2`, and verify that `quarto check knitr` reports versions for both `knitr` and `rmarkdown`
+- [x] 1.2 Add `requirements.txt` listing `jupyter`, `pandas` and `matplotlib`, install it with `pip install -r requirements.txt`, and verify that `quarto check jupyter` reports Jupyter and a `python3` kernel
 
 ## 2. Repository setup
 
