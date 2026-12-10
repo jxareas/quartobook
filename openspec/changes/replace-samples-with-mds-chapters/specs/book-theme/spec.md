@@ -8,7 +8,7 @@ Figures SHALL have a classic look that matches the page: a white background and 
 - **THEN** it has a white background, axis lines and no grid lines, and its marks and labels are ink or grey
 
 #### Scenario: Comparing R and Python figures
-- **WHEN** a reader compares the map in the MDS in Python chapter with the map in the Metric MDS chapter
+- **WHEN** a reader compares the map in the Applied MDS in Python chapter with the map in the Metric multidimensional scaling chapter
 - **THEN** both have a white background, ink axis lines, no grid lines and ink points with city labels
 
 #### Scenario: Reading a map
@@ -16,7 +16,7 @@ Figures SHALL have a classic look that matches the page: a white background and 
 - **THEN** one unit on the horizontal axis spans the same length on the page as one unit on the vertical axis
 
 #### Scenario: Colour as data
-- **WHEN** a reader views the colour similarity figure in the Non-metric MDS chapter
+- **WHEN** a reader views the colour similarity figure in the Non-metric multidimensional scaling chapter
 - **THEN** each of the fourteen colours is drawn in an approximation of its own hue
 
 ## MODIFIED Requirements
@@ -33,7 +33,7 @@ The book SHALL use Cormorant Garamond for body text, headings and the interface,
 - **THEN** body text and headings render in a serif system font and code in a monospace system font
 
 #### Scenario: Reading numbers
-- **WHEN** a reader views the table of road distances in the MDS in Python chapter
+- **WHEN** a reader views the table of road distances in the Applied MDS in Python chapter
 - **THEN** every digit sits on the baseline at full height and the digits line up in columns
 
 ### Requirement: Readable code blocks
@@ -44,15 +44,15 @@ Code blocks SHALL be visually distinct from body text, SHALL have an ink bar on 
 - **THEN** the code, without its output, is placed on the clipboard
 
 #### Scenario: Reading printed output
-- **WHEN** a reader views the printed eigenvalues in the Principal Coordinates Analysis chapter
+- **WHEN** a reader views the printed eigenvalues in the Principal coordinates analysis chapter
 - **THEN** the output sits in a grey box with the same left edge as the code block above it, and only the code block has an ink bar
 
 ### Requirement: Left sidebar layout
 On screens at least 992 pixels wide, the left sidebar SHALL show, from top to bottom: the book title, a search box with a "Search" placeholder, a "Table of contents" label in spaced capitals, the chapter list and a grey "View book source" link below a divider, and SHALL be separated from the text by a hairline. Chapter links SHALL use the ink colour with grey chapter numbers, and the current chapter SHALL be bold.
 
 #### Scenario: Desktop sidebar
-- **WHEN** a reader opens the Principal Coordinates Analysis chapter on a desktop screen
-- **THEN** the sidebar shows the title, search box, "Table of contents" label, chapter list and "View book source" link in that order, with "2 Principal Coordinates Analysis" in bold
+- **WHEN** a reader opens the Principal coordinates analysis chapter on a desktop screen
+- **THEN** the sidebar shows the title, search box, "Table of contents" label, chapter list and "View book source" link in that order, with "2 Principal coordinates analysis" in bold
 
 #### Scenario: Narrow screen
 - **WHEN** a reader opens the same page on a screen narrower than 992 pixels
@@ -62,15 +62,15 @@ On screens at least 992 pixels wide, the left sidebar SHALL show, from top to bo
 The right sidebar SHALL be titled "On this page" in spaced capitals, show the current section in bold and show grey "Edit this page" and "View source" links below a divider.
 
 #### Scenario: Scrolling a chapter
-- **WHEN** a reader scrolls to the section on road distances in Europe in the Principal Coordinates Analysis chapter
+- **WHEN** a reader scrolls to the section on road distances in Europe in the Principal coordinates analysis chapter
 - **THEN** that section's entry in the right sidebar is shown in bold
 
 ### Requirement: Page navigation and footer
 Previous and next chapter links SHALL be shown at the bottom of each page as plain underlined links. Every page SHALL end with an ink footer band in white text that credits the author on the left and Quarto on the right.
 
 #### Scenario: Reaching the end of a chapter
-- **WHEN** a reader scrolls to the bottom of the Principal Coordinates Analysis chapter
-- **THEN** they see underlined links to Introduction to Multidimensional Scaling and Metric MDS, followed by a black footer reading "QuartoBook was written by Jonathan Areas." and "Built with Quarto."
+- **WHEN** a reader scrolls to the bottom of the Principal coordinates analysis chapter
+- **THEN** they see underlined links to Multidimensional scaling and Metric multidimensional scaling, followed by a black footer reading "QuartoBook was written by Jonathan Areas." and "Built with Quarto."
 
 ### Requirement: Branding lives in one place
 All colour, font and layout styling of the pages SHALL be defined in a single theme file, separate from the book's content and main configuration. The look of R figures SHALL be set once in the shared R setup file, not in each chapter. Text that appears in the interface, such as the footer, sidebar labels and the search placeholder, SHALL be set in the main configuration file.

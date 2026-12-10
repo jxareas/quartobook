@@ -36,11 +36,11 @@ File names keep the numbered prefixes from the scaffold. Each chapter's heading 
 
 | File | Title | Sections | Maths | Figures |
 |---|---|---|---|---|
-| `01-introduction.qmd` | Introduction to Multidimensional Scaling | from distances to a map, dissimilarities and similarities, measuring distance, metric and non-metric MDS | definitions of a dissimilarity and a similarity, the Minkowski distance | unit circles of the Minkowski distance for λ = 1, 2 and ∞ |
-| `02-classical-mds.qmd` | Principal Coordinates Analysis (PCoA) | classical scaling, road distances in Europe, the additive constant, principal coordinates and principal components | the Young and Householder theorem with a proof sketch, the centring matrix written out, B = HAH and X = VΛ^½ | eigenvalues, map |
-| `03-metric-mds.qmd` | Metric MDS | stress, SMACOF, road distances again | raw stress, Stress-1, the stress decomposition as an aligned derivation, the Guttman transform | map, Shepard diagram |
-| `04-non-metric-mds.qmd` | Non-metric MDS | disparities and monotone regression, ties, Ekman's colours | the monotone constraint as a piecewise definition, stress with disparities | colour circle, Shepard diagram with a stepped fit |
-| `05-python.qmd` | MDS in Python | classical MDS with NumPy, SMACOF with scikit-learn, a map with plotnine | links to the equations of chapter 2 | map |
+| `01-introduction.qmd` | Multidimensional scaling | from distances to a map, dissimilarities and similarities, measuring distance, metric and non-metric MDS | definitions of a dissimilarity and a similarity, the Minkowski distance | unit circles of the Minkowski distance for λ = 1, 2 and ∞ |
+| `02-classical-mds.qmd` | Principal coordinates analysis (PCoA) | classical scaling, road distances in Europe, the additive constant, principal coordinates and principal components | the Young and Householder theorem with a proof sketch, the centring matrix written out, B = HAH and X = VΛ^½ | eigenvalues, map |
+| `03-metric-mds.qmd` | Metric multidimensional scaling | stress, SMACOF, road distances again | raw stress, Stress-1, the stress decomposition as an aligned derivation, the Guttman transform | map, Shepard diagram |
+| `04-non-metric-mds.qmd` | Non-metric multidimensional scaling | disparities and monotone regression, ties, Ekman's colours | the monotone constraint as a piecewise definition, stress with disparities | colour circle, Shepard diagram with a stepped fit |
+| `05-python.qmd` | Applied MDS in Python | classical MDS with NumPy, SMACOF with scikit-learn, a map with plotnine | links to the equations of chapter 2 | map |
 
 Each chapter has at least one callout, such as a note on why road distances are not Euclidean.
 

@@ -1,4 +1,4 @@
-# Principal Coordinates Analysis (PCoA) {#sec-classical-mds}
+# Principal coordinates analysis (PCoA) {#sec-classical-mds}
 
 ```{r}
 #| include: false

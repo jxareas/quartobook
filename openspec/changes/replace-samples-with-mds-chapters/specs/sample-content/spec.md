@@ -1,36 +1,36 @@
 ## ADDED Requirements
 
-### Requirement: Introduction to Multidimensional Scaling chapter
-The book SHALL include an Introduction to Multidimensional Scaling chapter that explains what MDS does, defines dissimilarities and similarities, presents the Minkowski family of distances with a figure that compares them and contrasts metric with non-metric MDS.
+### Requirement: Multidimensional scaling chapter
+The book SHALL include a Multidimensional scaling chapter that explains what MDS does, defines dissimilarities and similarities, presents the Minkowski family of distances with a figure that compares them and contrasts metric with non-metric MDS.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Introduction to Multidimensional Scaling chapter
+- **WHEN** a reader opens the Multidimensional scaling chapter
 - **THEN** they see numbered definitions of a dissimilarity and a similarity, the Minkowski distance as a numbered equation and a figure that compares the unit circles of three Minkowski distances
 
-### Requirement: Principal Coordinates Analysis chapter
-The book SHALL include a Principal Coordinates Analysis chapter that opens by naming classical multidimensional scaling as another name for the method, states the Young and Householder theorem, derives the double-centred matrix of scalar products, lists the steps of classical scaling, applies them to road distances between European cities, explains the additive constant and relates PCoA to principal component analysis.
+### Requirement: Principal coordinates analysis chapter
+The book SHALL include a Principal coordinates analysis chapter that opens by naming classical multidimensional scaling as another name for the method, states the Young and Householder theorem, derives the double-centred matrix of scalar products, lists the steps of classical scaling, applies them to road distances between European cities, explains the additive constant and relates PCoA to principal component analysis.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Principal Coordinates Analysis chapter
+- **WHEN** a reader opens the Principal coordinates analysis chapter
 - **THEN** the theorem is shown as a numbered theorem block, the eigenvalues are printed and plotted with the negative ones set apart and the cities are drawn as a labelled map
 
 #### Scenario: Reading the map
 - **WHEN** a reader looks at the map of European cities
 - **THEN** Stockholm is above Rome and Lisbon is to the left of Athens, as on a geographic map
 
-### Requirement: Metric MDS chapter
-The book SHALL include a Metric MDS chapter that defines raw stress and Stress-1, presents the SMACOF algorithm with its majorization step and Guttman transform, fits metric MDS to the same road distances as the classical chapter and reports the stress of the fit.
+### Requirement: Metric multidimensional scaling chapter
+The book SHALL include a Metric multidimensional scaling chapter that defines raw stress and Stress-1, presents the SMACOF algorithm with its majorization step and Guttman transform, fits metric MDS to the same road distances as the classical chapter and reports the stress of the fit.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Metric MDS chapter
+- **WHEN** a reader opens the Metric multidimensional scaling chapter
 - **THEN** the stress measures are shown as numbered equations and the stress decomposition as a multi-line derivation
 - **AND** the fit is shown as a map of the cities and a Shepard diagram of fitted distances against road distances
 
-### Requirement: Non-metric MDS chapter
-The book SHALL include a Non-metric MDS chapter that explains the monotone constraint, disparities, monotone regression and the treatment of ties. The chapter SHALL fit ordinal MDS to Ekman's similarity data for fourteen colours.
+### Requirement: Non-metric multidimensional scaling chapter
+The book SHALL include a Non-metric multidimensional scaling chapter that explains the monotone constraint, disparities, monotone regression and the treatment of ties. The chapter SHALL fit ordinal MDS to Ekman's similarity data for fourteen colours.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Non-metric MDS chapter
+- **WHEN** a reader opens the Non-metric multidimensional scaling chapter
 - **THEN** the monotone constraint is shown as a numbered equation
 - **AND** the fit is shown as a figure in which the fourteen colours lie on a circle in order of wavelength, followed by a Shepard diagram with a stepped monotone fit
 
@@ -42,25 +42,25 @@ The samples SHALL show how Quarto typesets mathematics: inline maths, numbered d
 - **THEN** it is typeset as mathematics rather than raw TeX, with its number, such as (2.1), at the right
 
 #### Scenario: Reading a theorem
-- **WHEN** a reader views the theorem in the Principal Coordinates Analysis chapter
+- **WHEN** a reader views the theorem in the Principal coordinates analysis chapter
 - **THEN** it opens with a bold label such as "Theorem 2.1" followed by its name, and its proof follows it as a separate block
 
 ## MODIFIED Requirements
 
 ### Requirement: Python chapter
-The book SHALL include an MDS in Python chapter that runs classical MDS step by step, runs metric MDS with an existing implementation and draws the resulting map, all executed with Python and without R. The chapter SHALL refer back to the equations of the Principal Coordinates Analysis chapter. The distance data it uses SHALL ship with the template.
+The book SHALL include an Applied MDS in Python chapter that runs classical MDS step by step, runs metric MDS with an existing implementation and draws the resulting map, all executed with Python and without R. The chapter SHALL refer back to the equations of the Principal coordinates analysis chapter. The distance data it uses SHALL ship with the template.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the MDS in Python chapter
+- **WHEN** a reader opens the Applied MDS in Python chapter
 - **THEN** a table of road distances, the classical and metric MDS configurations and a map drawn by Python are shown
 
 #### Scenario: Matching the R results
-- **WHEN** a reader compares the classical MDS coordinates printed in the Python chapter with those printed in the Principal Coordinates Analysis chapter
+- **WHEN** a reader compares the classical MDS coordinates printed in the Python chapter with those printed in the Principal coordinates analysis chapter
 - **THEN** they agree to the printed precision
 
 #### Scenario: Data ships with the template
 - **WHEN** an adopter clones the repository with no network access
-- **THEN** the MDS in Python chapter still has its distance data locally
+- **THEN** the Applied MDS in Python chapter still has its distance data locally
 
 #### Scenario: Removing the chapter
 - **WHEN** an adopter who does not use Python deletes the chapter file, its entry in the chapter list and its bullet in the Preface
@@ -74,7 +74,7 @@ The samples SHALL include at least one cross-reference each to a figure, an equa
 - **THEN** the browser scrolls to that figure, and the figure shows the same number in its caption
 
 #### Scenario: Following a reference to another chapter
-- **WHEN** a reader clicks a reference in the MDS in Python chapter to an equation in the Principal Coordinates Analysis chapter
+- **WHEN** a reader clicks a reference in the Applied MDS in Python chapter to an equation in the Principal coordinates analysis chapter
 - **THEN** that chapter opens at the equation, which shows the same number as the link
 
 #### Scenario: No unresolved references
@@ -85,7 +85,7 @@ The samples SHALL include at least one cross-reference each to a figure, an equa
 The samples SHALL cite real published works for the methods they present, among them classical scaling, principal coordinates, non-metric MDS and the SMACOF algorithm. They SHALL also cite the sources of the data sets they use and `ggplot2`. Each citation SHALL link to its entry on the References page.
 
 #### Scenario: Following a citation
-- **WHEN** a reader clicks a citation in the Metric MDS chapter
+- **WHEN** a reader clicks a citation in the Metric multidimensional scaling chapter
 - **THEN** the full reference is shown, and the References page lists every cited work
 
 ## REMOVED Requirements

@@ -24,7 +24,7 @@ book:
     - 01-introduction.qmd
     # The chapter heading ends in "(PCoA)", which the sidebar leaves out.
     - href: 02-classical-mds.qmd
-      text: "Principal Coordinates Analysis"
+      text: "Principal coordinates analysis"
     - 03-metric-mds.qmd
     - 04-non-metric-mds.qmd
     - 05-python.qmd

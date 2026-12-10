@@ -4,7 +4,7 @@ The sample chapters show that R and Python code runs in the book, but they show 
 
 ## What Changes
 
-- Replace the four sample chapters and the Boston housing data with five short chapters on MDS: an introduction, principal coordinates analysis (also called classical MDS), metric MDS, non-metric MDS and MDS in Python.
+- Replace the four sample chapters and the Boston housing data with five short chapters on MDS: an introduction, principal coordinates analysis (also called classical MDS), metric MDS, non-metric MDS and applied MDS in Python.
 - Keep each chapter short. The chapters exist to show Quarto features, not to teach MDS in full.
 - Show how Quarto typesets mathematics: inline and display equations, numbered equations, multi-line derivations, matrices and piecewise definitions, plus numbered definitions and theorems that other chapters can link to.
 - Give every figure one classic look that matches the page: white background, axis lines without a grid, ink marks and text. R figures use ggplot2's classic theme, set once for every chapter, and the Python figure uses plotnine with the same theme so R and Python figures look alike.
@@ -20,7 +20,7 @@ None.
 
 ### Modified Capabilities
 
-- `sample-content`: The Introduction to R, Descriptive Statistics and Linear Regression chapters are replaced by four MDS chapters, and the Python chapter becomes MDS in Python. A new requirement covers mathematical notation, and the cross-reference and citation requirements change to match the new chapters.
+- `sample-content`: The Introduction to R, Descriptive Statistics and Linear Regression chapters are replaced by four MDS chapters, and the Python chapter becomes Applied MDS in Python. A new requirement covers mathematical notation, and the cross-reference and citation requirements change to match the new chapters.
 - `book-project`: The chapter order changes, and the scenarios that name old chapters are rewritten for the new ones.
 - `book-theme`: A new requirement sets the look of figures. The branding requirement now also covers where the figure style is set, and the scenarios that name old chapters are rewritten for the new ones.
 
