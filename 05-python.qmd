@@ -4,7 +4,9 @@ jupyter: python3
 
 # MDS in Python {#sec-python}
 
-This chapter runs on Python through Jupyter. It contains only Python code and sets `jupyter: python3` at the top, so Quarto renders it without R. If your book does not use Python, delete this file and its line in `_quarto.yml`.
+This chapter runs on Python through Jupyter. It contains only Python code and sets `jupyter: python3` at the top, so Quarto renders it without R.
+
+If your book does not use Python, delete this file and its line in `_quarto.yml`.
 
 It repeats the classical solution of @sec-classical-mds with NumPy, fits metric MDS with scikit-learn [@pedregosa2011scikit] and draws the map with plotnine, a Python version of ggplot2.
 
@@ -55,7 +57,9 @@ classical.head().round().astype(int)
 
 ## SMACOF with scikit-learn {#sec-scikit-learn}
 
-scikit-learn's `MDS` class runs SMACOF (@sec-smacof). Every argument that matters is given explicitly, so that a change of default in a later release does not change the result. `metric="precomputed"` says that the input is already a matrix of distances, and `normalized_stress=True` reports Stress-1 (@eq-stress-1) instead of raw stress:
+scikit-learn's `MDS` class runs SMACOF (@sec-smacof). Every argument that matters is given explicitly, so that a change of default in a later release does not change the result.
+
+`metric="precomputed"` says that the input is already a matrix of distances, and `normalized_stress=True` reports Stress-1 (@eq-stress-1) instead of raw stress:
 
 ```{python}
 from sklearn.manifold import MDS

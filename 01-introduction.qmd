@@ -5,7 +5,9 @@
 source("_common.R")
 ```
 
-Multidimensional scaling (MDS) starts from a table that says how unlike each pair of objects is and finds points in a space of few dimensions whose distances reproduce that table as closely as possible. The classic demonstration works backwards from a road atlas: given only the distances between cities, MDS draws the map. @sec-classical-mds does exactly that for 21 European cities. @borg2005modern give a full treatment of the methods sketched in these chapters.
+Multidimensional scaling (MDS) starts from a table that says how unlike each pair of objects is and finds points in a space of few dimensions whose distances reproduce that table as closely as possible.
+
+The classic demonstration works backwards from a road atlas: given only the distances between cities, MDS draws the map. @sec-classical-mds does exactly that for 21 European cities. @borg2005modern give a full treatment of the methods sketched in these chapters.
 
 ## From distances to a map {#sec-from-distances-to-a-map}
 
@@ -27,7 +29,9 @@ $$
 d_{ij}(\mathbf{X}) \approx f(\delta_{ij}), \qquad i, j = 1, \dots, n.
 $$ {#eq-mds-goal}
 
-The function $f$ says how strictly the data are taken, and choosing it is what separates the methods in @sec-metric-and-non-metric. The number of dimensions $K$ is chosen by the analyst.
+The function $f$ says how strictly the data are taken, and choosing it is what separates the methods in @sec-metric-and-non-metric.
+
+The number of dimensions $K$ is chosen by the analyst.
 
 ::: {.callout-tip}
 ## Choosing the number of dimensions
@@ -47,7 +51,9 @@ A dissimilarity on $n$ objects assigns to each pair $(i, j)$ a real number $\del
 3. $\delta_{ij} = \delta_{ji}$.
 :::
 
-A dissimilarity that also satisfies the triangle inequality $\delta_{ij} \le \delta_{ik} + \delta_{kj}$ is a distance. Even a distance may not be Euclidean: there may be no set of points, in any number of dimensions, whose straight-line distances reproduce it. @thm-young-householder gives the test.
+A dissimilarity that also satisfies the triangle inequality $\delta_{ij} \le \delta_{ik} + \delta_{kj}$ is a distance.
+
+Even a distance may not be Euclidean: there may be no set of points, in any number of dimensions, whose straight-line distances reproduce it. @thm-young-householder gives the test.
 
 Data often arrive the other way round, as similarities, where a larger number means two objects are more alike.
 
@@ -62,7 +68,9 @@ $$
 \delta_{ij} = \sqrt{s_{ii} + s_{jj} - 2 s_{ij}},
 $$ {#eq-similarity-to-dissimilarity}
 
-which is Euclidean whenever the matrix of similarities is positive semidefinite. @sec-non-metric-mds uses the simpler $\delta_{ij} = 1 - s_{ij}$, which is enough when only the order of the data matters.
+which is Euclidean whenever the matrix of similarities is positive semidefinite.
+
+@sec-non-metric-mds uses the simpler $\delta_{ij} = 1 - s_{ij}$, which is enough when only the order of the data matters.
 
 ## Measuring distance {#sec-measuring-distance}
 
@@ -72,7 +80,9 @@ $$
 d_{ij} = \left( \sum_{k=1}^{K} \lvert x_{ik} - x_{jk} \rvert^{\lambda} \right)^{1/\lambda}.
 $$ {#eq-minkowski}
 
-Setting $\lambda = 1$ gives the city-block distance and $\lambda = 2$ the Euclidean distance. Letting $\lambda \to \infty$ gives the dominance distance $\max_k \lvert x_{ik} - x_{jk} \rvert$. @fig-minkowski shows the points at distance one from the origin under each of them.
+Setting $\lambda = 1$ gives the city-block distance and $\lambda = 2$ the Euclidean distance. Letting $\lambda \to \infty$ gives the dominance distance $\max_k \lvert x_{ik} - x_{jk} \rvert$.
+
+@fig-minkowski shows the points at distance one from the origin under each of them.
 
 ```{r}
 #| label: fig-minkowski

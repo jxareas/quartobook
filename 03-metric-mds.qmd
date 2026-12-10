@@ -5,11 +5,15 @@
 source("_common.R")
 ```
 
-Classical MDS fits scalar products, not distances, and it has no way to give some pairs more weight than others or to leave missing pairs out. Metric MDS fits the distances directly by minimising a loss function called stress. The SMACOF algorithm minimises it with a simple update that never makes the fit worse [@deleeuw1977convex; @deleeuw2009smacof].
+Classical MDS fits scalar products, not distances, and it has no way to give some pairs more weight than others or to leave missing pairs out.
+
+Metric MDS fits the distances directly by minimising a loss function called stress. The SMACOF algorithm minimises it with a simple update that never makes the fit worse [@deleeuw1977convex; @deleeuw2009smacof].
 
 ## Stress {#sec-stress}
 
-Let $\hat{d}_{ij} = f(\delta_{ij})$ be the transformed dissimilarities, such as $\hat{d}_{ij} = b\,\delta_{ij}$ for ratio MDS, and let $w_{ij} \ge 0$ be weights, with $w_{ij} = 0$ for a missing pair. Raw stress adds up the squared differences between the transformed dissimilarities and the distances of the configuration:
+Let $\hat{d}_{ij} = f(\delta_{ij})$ be the transformed dissimilarities, such as $\hat{d}_{ij} = b\,\delta_{ij}$ for ratio MDS, and let $w_{ij} \ge 0$ be weights, with $w_{ij} = 0$ for a missing pair.
+
+Raw stress adds up the squared differences between the transformed dissimilarities and the distances of the configuration:
 
 $$
 \sigma_r(\mathbf{X}) = \sum_{i<j} w_{ij} \left( \hat{d}_{ij} - d_{ij}(\mathbf{X}) \right)^2.
@@ -53,7 +57,9 @@ $$
 \mathbf{X}^{(t+1)} = \mathbf{V}^{+} \mathbf{B}\bigl(\mathbf{X}^{(t)}\bigr)\, \mathbf{X}^{(t)},
 $$ {#eq-guttman-transform}
 
-where $\mathbf{V}^{+}$ is the Moore-Penrose inverse of $\mathbf{V}$. With all weights equal to one, $\mathbf{V}^{+} = n^{-1}\mathbf{H}$, and the update is simply $n^{-1}\mathbf{B}(\mathbf{X}^{(t)})\mathbf{X}^{(t)}$. No step can raise stress, so repeating the update until stress stops falling reaches a local minimum [@borg2005modern].
+where $\mathbf{V}^{+}$ is the Moore-Penrose inverse of $\mathbf{V}$. With all weights equal to one, $\mathbf{V}^{+} = n^{-1}\mathbf{H}$, and the update is simply $n^{-1}\mathbf{B}(\mathbf{X}^{(t)})\mathbf{X}^{(t)}$.
+
+No step can raise stress, so repeating the update until stress stops falling reaches a local minimum [@borg2005modern].
 
 ## Road distances again {#sec-road-distances-again}
 
@@ -64,7 +70,11 @@ fit <- smacofSym(eurodist, ndim = 2, type = "ratio", principal = TRUE)
 fit
 ```
 
-A Stress-1 of `r round(fit$stress, 3)` is between good and fair on Kruskal's scale. `smacof` scales the transformed dissimilarities $\hat{d}_{ij}$ so that their squares sum to $n(n-1)/2$, so the coordinates are no longer in kilometres. The map in @fig-smacof-map uses the same orientation rule as @sec-classical-mds.
+A Stress-1 of `r round(fit$stress, 3)` is between good and fair on Kruskal's scale.
+
+`smacof` scales the transformed dissimilarities $\hat{d}_{ij}$ so that their squares sum to $n(n-1)/2$, so the coordinates are no longer in kilometres.
+
+The map in @fig-smacof-map uses the same orientation rule as @sec-classical-mds.
 
 ```{r}
 orient <- function(conf) {

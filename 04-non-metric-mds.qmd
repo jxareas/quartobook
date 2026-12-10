@@ -5,7 +5,9 @@
 source("_common.R")
 ```
 
-Many dissimilarities are judgements: ratings, rankings or how often two things are confused. Their numbers carry an order but not a scale, so asking a map to reproduce them exactly asks too much. Non-metric MDS asks only that the map keep their order [@kruskal1964multidimensional; @kruskal1964nonmetric].
+Many dissimilarities are judgements: ratings, rankings or how often two things are confused. Their numbers carry an order but not a scale, so asking a map to reproduce them exactly asks too much.
+
+Non-metric MDS asks only that the map keep their order [@kruskal1964multidimensional; @kruskal1964nonmetric].
 
 ## Disparities and monotone regression {#sec-disparities}
 
@@ -23,7 +25,9 @@ $$
 \sum_{i<j} w_{ij}\, \hat{d}_{ij}^2 = \frac{n(n-1)}{2}.
 $$ {#eq-nonmetric-stress}
 
-SMACOF alternates two steps. With the disparities fixed, it moves the configuration with the Guttman transform (@eq-guttman-transform). With the configuration fixed, it finds the disparities closest to the current distances that still satisfy @eq-monotone-constraint, a problem called monotone regression. The pool-adjacent-violators algorithm solves it in one pass: sort the pairs by dissimilarity, walk through their distances, and whenever a value is smaller than the one before it, replace both by their mean, merging backwards until the sequence no longer decreases. The result is a step function of the dissimilarities.
+SMACOF alternates two steps. With the disparities fixed, it moves the configuration with the Guttman transform (@eq-guttman-transform). With the configuration fixed, it finds the disparities closest to the current distances that still satisfy @eq-monotone-constraint, a problem called monotone regression.
+
+The pool-adjacent-violators algorithm solves it in one pass: sort the pairs by dissimilarity, walk through their distances, and whenever a value is smaller than the one before it, replace both by their mean, merging backwards until the sequence no longer decreases. The result is a step function of the dissimilarities.
 
 ## Ties {#sec-ties}
 
@@ -37,11 +41,15 @@ $$
 \end{cases}
 $$ {#eq-ties}
 
-The primary approach treats a tie as missing information about order, and with fewer constraints it fits at least as well. The secondary approach treats a tie as a real equality. `smacof` uses the primary approach unless told otherwise with `ties = "secondary"`.
+The primary approach treats a tie as missing information about order, and with fewer constraints it fits at least as well. The secondary approach treats a tie as a real equality.
+
+`smacof` uses the primary approach unless told otherwise with `ties = "secondary"`.
 
 ## Ekman's colours {#sec-ekman}
 
-@ekman1954dimensions asked 31 people to rate the similarity of every pair of 14 colours on a scale from 0 (no similarity) to 4 (identical). The colours are named by their wavelength in nanometres, from 434 (violet) to 674 (red). The `smacof` package includes the mean ratings divided by four, and subtracting them from one turns them into dissimilarities:
+@ekman1954dimensions asked 31 people to rate the similarity of every pair of 14 colours on a scale from 0 (no similarity) to 4 (identical). The colours are named by their wavelength in nanometres, from 434 (violet) to 674 (red).
+
+The `smacof` package includes the mean ratings divided by four, and subtracting them from one turns them into dissimilarities:
 
 ```{r}
 colour_diss <- sim2diss(ekman, method = 1, to.dist = TRUE)
@@ -49,7 +57,9 @@ fit <- smacofSym(colour_diss, ndim = 2, type = "ordinal", principal = TRUE)
 fit
 ```
 
-A Stress-1 of `r round(fit$stress, 3)` is excellent on Kruskal's scale. @fig-ekman-circle draws each colour in an approximation of its own hue, worked out by a short helper you can open below.
+A Stress-1 of `r round(fit$stress, 3)` is excellent on Kruskal's scale.
+
+@fig-ekman-circle draws each colour in an approximation of its own hue, worked out by a short helper you can open below.
 
 ```{r}
 #| code-fold: true
@@ -92,7 +102,9 @@ ggplot(colours, aes(x, y)) +
   labs(x = "Dimension 1", y = "Dimension 2")
 ```
 
-The result is the colour circle of colour theory, recovered from nothing but similarity ratings: hue changes smoothly around it, and the violet end of the spectrum bends round towards the red end. The Shepard diagram in @fig-ekman-shepard shows the fitted disparities as a step function.
+The result is the colour circle of colour theory, recovered from nothing but similarity ratings: hue changes smoothly around it, and the violet end of the spectrum bends round towards the red end.
+
+The Shepard diagram in @fig-ekman-shepard shows the fitted disparities as a step function.
 
 ```{r}
 #| label: fig-ekman-shepard

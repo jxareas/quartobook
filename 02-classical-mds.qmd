@@ -5,7 +5,9 @@
 source("_common.R")
 ```
 
-Classical MDS takes $f$ in @eq-mds-goal to be the identity and asks for points whose Euclidean distances equal the dissimilarities. When such points exist, an eigendecomposition finds them in one step [@torgerson1952multidimensional]. The same method applied to a data matrix is known as principal coordinate analysis [@gower1966distance].
+Classical MDS takes $f$ in @eq-mds-goal to be the identity and asks for points whose Euclidean distances equal the dissimilarities. When such points exist, an eigendecomposition finds them in one step [@torgerson1952multidimensional].
+
+The same method applied to a data matrix is known as principal coordinate analysis [@gower1966distance].
 
 ## Classical scaling {#sec-classical-scaling}
 
@@ -21,7 +23,9 @@ $$
 \end{pmatrix}
 $$ {#eq-centring-matrix}
 
-subtracts the mean from every column it multiplies. Applying it on both sides of the matrix of halved squared dissimilarities gives the double-centred matrix
+subtracts the mean from every column it multiplies.
+
+Applying it on both sides of the matrix of halved squared dissimilarities gives the double-centred matrix
 
 $$
 \begin{aligned}
@@ -30,7 +34,9 @@ b_{ij} &= -\tfrac{1}{2}\left(\delta_{ij}^2 - \bar{\delta}_{i\cdot}^2 - \bar{\del
 \end{aligned}
 $$ {#eq-double-centring}
 
-where $\bar{\delta}_{i\cdot}^2$, $\bar{\delta}_{\cdot j}^2$ and $\bar{\delta}_{\cdot\cdot}^2$ are the row, column and overall means of the squared dissimilarities. If the dissimilarities are distances between centred points, $\mathbf{B}$ is the matrix of their scalar products, and the following theorem turns that around [@young1938discussion].
+where $\bar{\delta}_{i\cdot}^2$, $\bar{\delta}_{\cdot j}^2$ and $\bar{\delta}_{\cdot\cdot}^2$ are the row, column and overall means of the squared dissimilarities.
+
+If the dissimilarities are distances between centred points, $\mathbf{B}$ is the matrix of their scalar products, and the following theorem turns that around [@young1938discussion].
 
 ::: {#thm-young-householder}
 ## Young and Householder
@@ -49,7 +55,9 @@ $$
 \end{aligned}
 $$
 
-where the last step substitutes @eq-double-centring and uses $\delta_{ii} = 0$ and $\delta_{ij} = \delta_{ji}$. Conversely, if the $\delta_{ij}$ are distances between the rows of some $\mathbf{Z}$, then $\mathbf{B} = (\mathbf{H}\mathbf{Z})(\mathbf{H}\mathbf{Z})^\top$, which is positive semidefinite. @mardia1979multivariate [chap. 14] give the full proof.
+where the last step substitutes @eq-double-centring and uses $\delta_{ii} = 0$ and $\delta_{ij} = \delta_{ji}$.
+
+Conversely, if the $\delta_{ij}$ are distances between the rows of some $\mathbf{Z}$, then $\mathbf{B} = (\mathbf{H}\mathbf{Z})(\mathbf{H}\mathbf{Z})^\top$, which is positive semidefinite. @mardia1979multivariate [chap. 14] give the full proof.
 :::
 
 The proof is also the algorithm:
@@ -66,7 +74,9 @@ When $\mathbf{B}$ has more than $K$ positive eigenvalues, or some negative ones,
 
 ## Road distances in Europe {#sec-road-distances}
 
-R's `eurodist` data set holds the road distances in kilometres between 21 European cities, taken from @crystal1990cambridge. `cmdscale()` runs the algorithm above. Asking for all the eigenvalues shows whether the distances are Euclidean:
+R's `eurodist` data set holds the road distances in kilometres between 21 European cities, taken from @crystal1990cambridge.
+
+`cmdscale()` runs the algorithm above. Asking for all the eigenvalues shows whether the distances are Euclidean:
 
 ```{r}
 fit <- cmdscale(eurodist, k = 2, eig = TRUE)
@@ -103,7 +113,9 @@ By @thm-young-householder, the negative eigenvalues mean that no set of points, 
 
 The two largest eigenvalues still dominate. A common measure of fit divides the sum of the $K$ eigenvalues kept by the sum of the absolute values of all of them, $\sum_{k \le K} \lambda_k / \sum_{k} \lvert \lambda_k \rvert$, which here is `r round(fit$GOF[1], 2)`. Dividing by the sum of the positive eigenvalues instead gives `r round(fit$GOF[2], 2)`.
 
-MDS fixes a configuration only up to rotation and reflection, and the sign of each eigenvector depends on the linear algebra library R was built with. The function below flips the axes so that Stockholm is above Rome and Lisbon is to the left of Athens, which makes the map read like an atlas on any machine:
+MDS fixes a configuration only up to rotation and reflection, and the sign of each eigenvector depends on the linear algebra library R was built with.
+
+The function below flips the axes so that Stockholm is above Rome and Lisbon is to the left of Athens, which makes the map read like an atlas on any machine:
 
 ```{r}
 orient <- function(conf) {
@@ -138,7 +150,9 @@ ggplot(cities, aes(x, y, label = city)) +
 
 ## The additive constant {#sec-additive-constant}
 
-Negative eigenvalues can be removed by adding a constant to every dissimilarity except those on the diagonal. The easiest version adds a constant $c$ to the squared dissimilarities:
+Negative eigenvalues can be removed by adding a constant to every dissimilarity except those on the diagonal.
+
+The easiest version adds a constant $c$ to the squared dissimilarities:
 
 $$
 \delta_{ij}^2(c) =
@@ -148,14 +162,18 @@ $$
 \end{cases}
 $$ {#eq-additive-constant}
 
-This adds $\tfrac{c}{2}\mathbf{H}$ to $\mathbf{B}$, which raises every eigenvalue except the zero one by $c/2$, so the smallest $c$ that makes $\mathbf{B}$ positive semidefinite is $-2\lambda_n$. @cailliez1983additive solved the harder problem of adding a constant to the dissimilarities themselves, and `cmdscale(add = TRUE)` uses his solution:
+This adds $\tfrac{c}{2}\mathbf{H}$ to $\mathbf{B}$, which raises every eigenvalue except the zero one by $c/2$, so the smallest $c$ that makes $\mathbf{B}$ positive semidefinite is $-2\lambda_n$.
+
+@cailliez1983additive solved the harder problem of adding a constant to the dissimilarities themselves, and `cmdscale(add = TRUE)` uses that solution:
 
 ```{r}
 fit_added <- cmdscale(eurodist, k = 2, eig = TRUE, add = TRUE)
 c(squared = -2 * min(fit$eig), cailliez = fit_added$ac)
 ```
 
-Adding about `r format(round(fit_added$ac, -1), big.mark = ",")` km to every road distance makes them Euclidean, but it also spreads the information over many more dimensions: the first two now give a fit of only `r round(fit_added$GOF[1], 2)`. For a map, keeping the original distances and ignoring the negative eigenvalues works better.
+Adding about `r format(round(fit_added$ac, -1), big.mark = ",")` km to every road distance makes them Euclidean, but it also spreads the information over many more dimensions: the first two now give a fit of only `r round(fit_added$GOF[1], 2)`.
+
+For a map, keeping the original distances and ignoring the negative eigenvalues works better.
 
 ## Principal coordinates {#sec-principal-coordinates}
 
@@ -167,7 +185,11 @@ $$
 (\mathbf{H}\mathbf{Y})^\top(\mathbf{H}\mathbf{Y}) = n\mathbf{S},
 $$ {#eq-principal-coordinates}
 
-where $\mathbf{S}$ is the sample covariance matrix. The two products share their non-zero eigenvalues, so classical MDS of Euclidean distances returns the principal component scores of $\mathbf{Y}$. @gower1966distance called these the principal coordinates. The measurements in R's `iris` data show it:
+where $\mathbf{S}$ is the sample covariance matrix.
+
+The two products share their non-zero eigenvalues, so classical MDS of Euclidean distances returns the principal component scores of $\mathbf{Y}$. @gower1966distance called these the principal coordinates.
+
+The measurements in R's `iris` data show it:
 
 ```{r}
 measurements <- as.matrix(iris[, 1:4])
