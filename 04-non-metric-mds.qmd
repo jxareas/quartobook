@@ -1,4 +1,4 @@
-# Non-metric multidimensional scaling {#sec-non-metric-mds}
+# Non-metric MDS {#sec-non-metric-mds}
 
 ```{r}
 #| include: false

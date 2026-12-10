@@ -1,4 +1,4 @@
-# Metric multidimensional scaling {#sec-metric-mds}
+# Metric MDS {#sec-metric-mds}
 
 ```{r}
 #| include: false

@@ -18,19 +18,19 @@ The book SHALL include a Principal coordinates analysis chapter that opens by na
 - **WHEN** a reader looks at the map of European cities
 - **THEN** Stockholm is above Rome and Lisbon is to the left of Athens, as on a geographic map
 
-### Requirement: Metric multidimensional scaling chapter
-The book SHALL include a Metric multidimensional scaling chapter that defines raw stress and Stress-1, presents the SMACOF algorithm with its majorization step and Guttman transform, fits metric MDS to the same road distances as the classical chapter and reports the stress of the fit.
+### Requirement: Metric MDS chapter
+The book SHALL include a Metric MDS chapter that defines raw stress and Stress-1, presents the SMACOF algorithm with its majorization step and Guttman transform, fits metric MDS to the same road distances as the classical chapter and reports the stress of the fit.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Metric multidimensional scaling chapter
+- **WHEN** a reader opens the Metric MDS chapter
 - **THEN** the stress measures are shown as numbered equations and the stress decomposition as a multi-line derivation
 - **AND** the fit is shown as a map of the cities and a Shepard diagram of fitted distances against road distances
 
-### Requirement: Non-metric multidimensional scaling chapter
-The book SHALL include a Non-metric multidimensional scaling chapter that explains the monotone constraint, disparities, monotone regression and the treatment of ties. The chapter SHALL fit ordinal MDS to Ekman's similarity data for fourteen colours.
+### Requirement: Non-metric MDS chapter
+The book SHALL include a Non-metric MDS chapter that explains the monotone constraint, disparities, monotone regression and the treatment of ties. The chapter SHALL fit ordinal MDS to Ekman's similarity data for fourteen colours.
 
 #### Scenario: Reading the chapter
-- **WHEN** a reader opens the Non-metric multidimensional scaling chapter
+- **WHEN** a reader opens the Non-metric MDS chapter
 - **THEN** the monotone constraint is shown as a numbered equation
 - **AND** the fit is shown as a figure in which the fourteen colours lie on a circle in order of wavelength, followed by a Shepard diagram with a stepped monotone fit
 
@@ -85,7 +85,7 @@ The samples SHALL include at least one cross-reference each to a figure, an equa
 The samples SHALL cite real published works for the methods they present, among them classical scaling, principal coordinates, non-metric MDS and the SMACOF algorithm. They SHALL also cite the sources of the data sets they use and `ggplot2`. Each citation SHALL link to its entry on the References page.
 
 #### Scenario: Following a citation
-- **WHEN** a reader clicks a citation in the Metric multidimensional scaling chapter
+- **WHEN** a reader clicks a citation in the Metric MDS chapter
 - **THEN** the full reference is shown, and the References page lists every cited work
 
 ## REMOVED Requirements

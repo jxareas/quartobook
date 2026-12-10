@@ -1,11 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: Chapters appear in a fixed order
-The book SHALL present its pages in this order: an unnumbered Preface, then the numbered chapters Multidimensional scaling, Principal coordinates analysis, Metric multidimensional scaling, Non-metric multidimensional scaling and Applied MDS in Python, then an unnumbered References page.
+The book SHALL present its pages in this order: an unnumbered Preface, then the numbered chapters Multidimensional scaling, Principal coordinates analysis, Metric MDS, Non-metric MDS and Applied MDS in Python, then an unnumbered References page.
 
 #### Scenario: Sidebar order
 - **WHEN** a reader opens the rendered book
-- **THEN** the sidebar lists Preface, 1 Multidimensional scaling, 2 Principal coordinates analysis, 3 Metric multidimensional scaling, 4 Non-metric multidimensional scaling, 5 Applied MDS in Python and References, in that order
+- **THEN** the sidebar lists Preface, 1 Multidimensional scaling, 2 Principal coordinates analysis, 3 Metric MDS, 4 Non-metric MDS, 5 Applied MDS in Python and References, in that order
 
 #### Scenario: Short label for the Principal coordinates analysis chapter
 - **WHEN** a reader opens the Principal coordinates analysis chapter
@@ -41,7 +41,7 @@ Examples that draw random numbers SHALL produce the same output on every executi
 Every page SHALL show links to edit the page and to view its source in the `jxareas/quartobook` GitHub repository on the `master` branch.
 
 #### Scenario: Edit link on a chapter
-- **WHEN** a reader clicks the edit link on the Metric multidimensional scaling page
+- **WHEN** a reader clicks the edit link on the Metric MDS page
 - **THEN** the browser opens GitHub's editor for that chapter's source file on the `master` branch
 
 ### Requirement: External links open in a new tab
@@ -60,4 +60,4 @@ The rendered book SHALL include full-text search across all pages.
 
 #### Scenario: Searching for a term
 - **WHEN** a reader searches for "stress"
-- **THEN** the results include the Metric multidimensional scaling and Non-metric multidimensional scaling chapters
+- **THEN** the results include the Metric MDS and Non-metric MDS chapters

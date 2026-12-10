@@ -8,7 +8,7 @@ Figures SHALL have a classic look that matches the page: a white background and 
 - **THEN** it has a white background, axis lines and no grid lines, and its marks and labels are ink or grey
 
 #### Scenario: Comparing R and Python figures
-- **WHEN** a reader compares the map in the Applied MDS in Python chapter with the map in the Metric multidimensional scaling chapter
+- **WHEN** a reader compares the map in the Applied MDS in Python chapter with the map in the Metric MDS chapter
 - **THEN** both have a white background, ink axis lines, no grid lines and ink points with city labels
 
 #### Scenario: Reading a map
@@ -16,7 +16,7 @@ Figures SHALL have a classic look that matches the page: a white background and 
 - **THEN** one unit on the horizontal axis spans the same length on the page as one unit on the vertical axis
 
 #### Scenario: Colour as data
-- **WHEN** a reader views the colour similarity figure in the Non-metric multidimensional scaling chapter
+- **WHEN** a reader views the colour similarity figure in the Non-metric MDS chapter
 - **THEN** each of the fourteen colours is drawn in an approximation of its own hue
 
 ## MODIFIED Requirements
@@ -70,7 +70,7 @@ Previous and next chapter links SHALL be shown at the bottom of each page as pla
 
 #### Scenario: Reaching the end of a chapter
 - **WHEN** a reader scrolls to the bottom of the Principal coordinates analysis chapter
-- **THEN** they see underlined links to Multidimensional scaling and Metric multidimensional scaling, followed by a black footer reading "QuartoBook was written by Jonathan Areas." and "Built with Quarto."
+- **THEN** they see underlined links to Multidimensional scaling and Metric MDS, followed by a black footer reading "QuartoBook was written by Jonathan Areas." and "Built with Quarto."
 
 ### Requirement: Branding lives in one place
 All colour, font and layout styling of the pages SHALL be defined in a single theme file, separate from the book's content and main configuration. The look of R figures SHALL be set once in the shared R setup file, not in each chapter. Text that appears in the interface, such as the footer, sidebar labels and the search placeholder, SHALL be set in the main configuration file.
