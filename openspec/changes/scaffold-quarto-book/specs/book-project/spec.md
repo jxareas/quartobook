@@ -74,6 +74,17 @@ Every page SHALL show links to edit the page and to view its source in the `jxar
 - **WHEN** a reader clicks the edit link on the Linear Regression page
 - **THEN** the browser opens GitHub's editor for `03-linear-regression.qmd` on the `master` branch
 
+### Requirement: External links open in a new tab
+Every link to another site SHALL open in a new tab, including "Edit this page", "View source", "View book source" and the sidebar GitHub icon. Links between pages of the book SHALL open in the same tab.
+
+#### Scenario: Viewing the source
+- **WHEN** a reader clicks "View book source" or "Edit this page" on any page
+- **THEN** GitHub opens in a new tab and the book stays open in the current one
+
+#### Scenario: Following a cross-reference
+- **WHEN** a reader clicks the link to Section 3.2 in the Python chapter
+- **THEN** the Linear Regression page opens in the same tab
+
 ### Requirement: Book is searchable
 The rendered book SHALL include full-text search across all pages.
 

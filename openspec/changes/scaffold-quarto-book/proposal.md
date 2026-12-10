@@ -10,7 +10,7 @@ QuartoBook is a Quarto book template for starting new R and Python books from a 
 - Add three sample R chapters (Introduction to R, Descriptive Statistics, Linear Regression) with a bundled dataset.
 - Add a short Python sample chapter that runs through Jupyter, showing that one book can mix R and Python chapters.
 - Use the samples to show Quarto features a book author needs: figure, equation and section cross-references, citations and callouts.
-- Give the book its own look: purple primary colour `#4E11A8`, Lato for body text, Poppins for headings and DM Mono for code.
+- Give the book its own editorial look: black, white and grey with no accent colour, Cormorant Garamond for text and headings and DM Mono for code.
 - Update `.gitignore` and `.gitattributes` for Quarto files, and add an RStudio project file.
 - Rewrite the README to explain what the template is, what to install, how to preview and render, and what to edit when starting a new book.
 
