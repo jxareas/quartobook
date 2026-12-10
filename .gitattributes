@@ -1,0 +1,49 @@
+# Normalize line endings automatically across OS (Windows/Mac/Linux)
+* text=auto
+
+# Force common source files to use LF line endings (avoids Windows CRLF issues)
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.R text eol=lf
+*.Rmd text eol=lf
+*.Rd text eol=lf
+*.Rproj text eol=lf
+*.tex text eol=lf
+Justfile text eol=lf
+
+# Treat data/model files as binary so Git doesn’t try to diff them
+*.csv -text
+*.tsv -text
+*.parquet -text
+*.feather -text
+*.h5 -text
+*.pt -text
+*.pth -text
+*.ckpt -text
+*.onnx -text
+*.Rdata binary
+*.RData binary
+*.rda binary
+*.rdb binary
+*.rds binary
+*.Rdx binary
+
+# Treat images as binary (prevents useless diffs)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+
+# Tell GitHub Linguist notebooks are Python but generated, so they don’t skew language stats and are collapsed in PRs
+*.ipynb linguist-language=Python
+*.ipynb linguist-generated=true
+
+# Treat HTML files as documentation (exclude from language stats)
+*.html linguist-documentation
+
+# Keep language statistics focused on source code
+*.Rmd linguist-language=R linguist-detectable
+Justfile linguist-detectable=false
+*.tex linguist-detectable=false
