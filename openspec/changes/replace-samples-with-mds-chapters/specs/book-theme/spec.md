@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Figure style
-Figures SHALL have a classic look that matches the page: a white background and axis lines without grid lines, with marks and text in the ink colour and grey for secondary marks. Figures made with R and with Python SHALL share this look. Figures that show an MDS configuration SHALL use the same scale on both axes, so that distances on the page are not stretched. Colour SHALL appear in a figure only when colour is what the data is about, as in the colour similarity example, where each point is drawn in the colour it stands for.
+Figures SHALL have a classic look that matches the page: a white background and axis lines without grid lines, with marks and text in the ink colour and grey for secondary marks, and text set in Cormorant Garamond from font files kept in the repository. Figures made with R and with Python SHALL share this look. Figures that show an MDS configuration SHALL use the same scale on both axes, so that distances on the page are not stretched. Colour SHALL appear in a figure only when colour is what the data is about, as in the colour similarity example, where each point is drawn in the colour it stands for.
 
 #### Scenario: Viewing a figure
 - **WHEN** a reader views any figure other than the colour similarity figure
@@ -22,11 +22,11 @@ Figures SHALL have a classic look that matches the page: a white background and 
 ## MODIFIED Requirements
 
 ### Requirement: Typefaces
-The book SHALL use Cormorant Garamond for body text, headings and the interface, and DM Mono for code. Numbers SHALL use lining numerals, and table columns SHALL use numerals of equal width. When a web font cannot be loaded, the text SHALL fall back to a system font of the same kind and remain readable.
+The book SHALL use Cormorant Garamond for body text, headings and the interface, and Fira Code for code. Numbers SHALL use lining numerals, and table columns SHALL use numerals of equal width. When a web font cannot be loaded, the text SHALL fall back to a system font of the same kind and remain readable.
 
 #### Scenario: Fonts load
 - **WHEN** a reader with internet access opens a page
-- **THEN** body text, headings and sidebars render in Cormorant Garamond and code in DM Mono
+- **THEN** body text, headings and sidebars render in Cormorant Garamond and code in Fira Code
 
 #### Scenario: Fonts unavailable
 - **WHEN** a reader opens a page without access to the font service

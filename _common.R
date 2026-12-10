@@ -14,16 +14,28 @@ library(ggrepel)
 # on every render, whatever order the chapters run in.
 set.seed(1234)
 
+# ragg draws figures with fonts registered through systemfonts, so figures
+# can use the book's typeface from the copy in fonts/ without installing it.
 knitr::opts_chunk$set(
   comment = "#>",
-  fig.align = "center"
+  fig.align = "center",
+  dev = "ragg_png"
 )
 
-# Every figure uses ggplot2's classic theme in the colours of the page. These
-# repeat $book-ink and $book-muted from custom.scss, so change both files
-# together. `ink` also sets the default colour of points, lines and text, but
-# not of ggrepel labels, which get it separately.
+# Registered under its own name, because systemfonts refuses a name that an
+# installed font already has, and so that every machine draws with these files.
+book_font <- "QuartoBook Serif"
+systemfonts::register_font(
+  book_font,
+  plain = "fonts/CormorantGaramond-Medium.ttf",
+  bold = "fonts/CormorantGaramond-Bold.ttf"
+)
+
+# Every figure uses ggplot2's classic theme in the colours and typeface of the
+# page. These repeat $book-ink and $book-muted from custom.scss, so change both
+# files together. `ink` also sets the default colour of points, lines and text,
+# but not of ggrepel labels, which get it separately.
 book_ink <- "#1a1a1a"
 book_muted <- "#6b6b6b"
-theme_set(theme_classic(base_size = 12, ink = book_ink))
-update_geom_defaults(GeomTextRepel, aes(colour = book_ink))
+theme_set(theme_classic(base_size = 14, base_family = book_font, ink = book_ink))
+update_geom_defaults(GeomTextRepel, aes(colour = book_ink, family = book_font))

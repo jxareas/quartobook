@@ -91,9 +91,10 @@ metric = orient(
 
 ## A map with plotnine {#sec-plotnine}
 
-plotnine has the same classic theme as ggplot2. The colours repeat `$book-ink` and `$book-muted` from `custom.scss`, so that the figure matches the R chapters:
+plotnine has the same classic theme as ggplot2. The colours repeat `$book-ink` and `$book-muted` from `custom.scss`, and the typeface comes from the same font files as the R figures, so that the figure matches the R chapters:
 
 ```{python}
+from matplotlib import font_manager
 from plotnine import (
     aes, coord_equal, element_line, element_text, geom_point, geom_text,
     ggplot, labs, scale_x_continuous, theme, theme_classic, theme_set,
@@ -101,12 +102,19 @@ from plotnine import (
 
 BOOK_INK = "#1a1a1a"
 BOOK_MUTED = "#6b6b6b"
+BOOK_FONT = "Cormorant Garamond"
+
+# Register the book's typeface from the copy in fonts/ so the figure can use
+# it without installing it. The files are weights 500 and 700, so text asks
+# for 500 rather than the default 400.
+for weight in ("Medium", "Bold"):
+    font_manager.fontManager.addfont(f"fonts/CormorantGaramond-{weight}.ttf")
 
 theme_set(
-    theme_classic(base_size=12)
+    theme_classic(base_size=14, base_family=BOOK_FONT)
     + theme(
-        text=element_text(color=BOOK_INK),
-        axis_text=element_text(color=BOOK_INK),
+        text=element_text(color=BOOK_INK, weight=500),
+        axis_text=element_text(color=BOOK_INK, weight=500),
         axis_line=element_line(color=BOOK_INK),
         axis_ticks=element_line(color=BOOK_INK),
         figure_size=(7, 5.5),
@@ -127,7 +135,9 @@ cities = metric.reset_index(names="city")
     + geom_point(color=BOOK_INK, size=1.8)
     + geom_text(
         color=BOOK_INK,
-        size=9,
+        family=BOOK_FONT,
+        fontweight=500,
+        size=11,
         adjust_text={
             "iter_lim": 500,
             "arrowprops": {"arrowstyle": "-", "color": BOOK_MUTED},

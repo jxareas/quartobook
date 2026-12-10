@@ -10,20 +10,20 @@ A [Quarto](https://quarto.org) book template for R and Python. Copy it, replace 
 - Stored execution results in `_freeze/`, so the book can be rebuilt without running R or Python again.
 - Numbered equations, definitions, theorems and figures, links between chapters and sections, citations from `references.bib` and callout boxes, all shown in five sample chapters on multidimensional scaling.
 - Figures in ggplot2's classic theme for R and plotnine's for Python, set once and drawn in the colours of the page.
-- An editorial black, white and grey theme with Cormorant Garamond and DM Mono, defined in one file, `custom.scss`.
+- An editorial black, white and grey theme with Cormorant Garamond and Fira Code, defined in one file, `custom.scss`. Figures use Cormorant Garamond too.
 
 ## Prerequisites
 
 The template is built and checked against these versions. Older R 4.x and Python 3.x releases will likely work but are not checked.
 
 - [Quarto](https://quarto.org/docs/get-started/) 1.10 or later
-- [R](https://cran.r-project.org/) 4.6 with the `knitr`, `rmarkdown`, `ggplot2`, `ggrepel` and `smacof` packages
+- [R](https://cran.r-project.org/) 4.6 with the `knitr`, `rmarkdown`, `ggplot2`, `ragg`, `systemfonts`, `ggrepel` and `smacof` packages
 - [Python](https://www.python.org/downloads/) 3.14 with the packages in `requirements.txt`, only for the Python chapter
 
 Install the R packages from an R console:
 
 ```r
-install.packages(c("knitr", "rmarkdown", "ggplot2", "ggrepel", "smacof"))
+install.packages(c("knitr", "rmarkdown", "ggplot2", "ragg", "systemfonts", "ggrepel", "smacof"))
 ```
 
 Install the Python packages from a terminal in the repository folder. A virtual environment is a good idea but not required:
@@ -69,6 +69,7 @@ On GitHub, click **Use this template** to create a new repository from this one.
 | `0*.qmd` | The sample chapters: rewrite or delete them |
 | `references.bib` | Your bibliography |
 | `datasets/` | Data files the chapters read |
+| `fonts/` | Cormorant Garamond for the figures, with its licence. R and Python load it from here, so it does not need to be installed |
 
 Only the sample chapters need `ggrepel` and `smacof` in R and `scikit-learn`, `plotnine` and `adjustText` in Python. Remove them from `_common.R` and `requirements.txt` when you delete the samples.
 
@@ -113,6 +114,7 @@ If your book does not use Python, delete `05-python.qmd`, its line in `_quarto.y
 ├── references.bib                # bibliography
 ├── datasets/                     # data read by the chapters
 │   └── eurodist.csv              # road distances for the Python chapter
+├── fonts/                        # figure typeface and its licence
 ├── _freeze/                      # stored execution results (committed)
 ├── requirements.txt              # Python packages
 ├── quartobook.Rproj              # RStudio project
