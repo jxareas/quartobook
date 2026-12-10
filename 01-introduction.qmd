@@ -122,6 +122,6 @@ Other choices weight the dimensions differently, as in the weighted Euclidean di
 
 The function $f$ in @eq-mds-goal decides which method applies:
 
-- **Classical MDS**, also called principal coordinates analysis (PCoA), sets $f(\delta) = \delta$ and finds the configuration in closed form from an eigendecomposition [@torgerson1952multidimensional]. See @sec-classical-mds.
+- **Principal coordinates analysis (PCoA)**, also called classical MDS, sets $f(\delta) = \delta$ and finds the configuration in closed form from an eigendecomposition [@torgerson1952multidimensional]. See @sec-classical-mds.
 - **Metric MDS** lets $f$ be a continuous parametric function, such as $f(\delta) = b\,\delta$, and finds the configuration by minimising a loss function called stress. See @sec-metric-mds.
 - **Non-metric MDS** lets $f$ be any increasing function, so that only the order of the dissimilarities matters [@kruskal1964multidimensional]. See @sec-non-metric-mds.
