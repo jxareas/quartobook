@@ -78,7 +78,7 @@ Chapter files carry numeric prefixes (`01-introduction-r.qmd` and so on) and dat
 Add `text eol=lf` rules for `*.qmd`, `*.yml`, `*.yaml`, `*.scss`, `*.css`, `*.bib` and `*.txt`, and mark `_freeze/**` as `linguist-generated=true`. `.R` and `.Rproj` are already covered.
 
 ### RStudio project file without interpreter settings
-`QuartoBook.Rproj` uses RStudio's standard options and leaves out `PythonPath`, `PythonType` and `PythonVersion`. Those hold the path to one person's Python install and would be wrong on every other machine.
+`quartobook.Rproj` uses RStudio's standard options and leaves out `PythonPath`, `PythonType` and `PythonVersion`. Those hold the path to one person's Python install and would be wrong on every other machine.
 
 ## Risks / Trade-offs
 

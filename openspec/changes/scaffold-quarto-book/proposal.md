@@ -31,6 +31,6 @@ None. The repository has no existing specs.
 
 ## Impact
 
-- **New files at the repository root:** `_quarto.yml`, `index.qmd`, four chapter files, `references.qmd`, `references.bib`, `_common.R`, `custom.scss`, `QuartoBook.Rproj`, `datasets/Boston.csv`, `requirements.txt` and the generated `_freeze/` folder.
+- **New files at the repository root:** `_quarto.yml`, `index.qmd`, four chapter files, `references.qmd`, `references.bib`, `_common.R`, `custom.scss`, `quartobook.Rproj`, `datasets/Boston.csv`, `requirements.txt` and the generated `_freeze/` folder.
 - **Changed files:** `README.md`, `.gitignore` and `.gitattributes`.
 - **Tools needed to render:** Quarto 1.10 or later. R 4.6 with the `knitr`, `rmarkdown` and `ggplot2` packages. Python 3.14 with `jupyter`, `pandas` and `matplotlib`, for the Python chapter only. These are the versions the template is built and checked against. Older R 4.x and Python 3.x releases are likely to work but are not checked.

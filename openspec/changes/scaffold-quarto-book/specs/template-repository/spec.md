@@ -44,5 +44,5 @@ Files under `_freeze/` SHALL be marked as generated so that GitHub collapses the
 The repository SHALL include an RStudio project file so that opening it in RStudio sets the working directory to the repository root.
 
 #### Scenario: Opening in RStudio
-- **WHEN** a user opens `QuartoBook.Rproj` in RStudio
+- **WHEN** a user opens `quartobook.Rproj` in RStudio
 - **THEN** the R working directory is the repository root and the book can be rendered from the IDE

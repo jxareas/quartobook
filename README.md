@@ -104,6 +104,6 @@ If your book does not use Python, delete `04-python.qmd`, its line in `_quarto.y
 ├── datasets/                     # data read by the chapters
 ├── _freeze/                      # stored execution results (committed)
 ├── requirements.txt              # Python packages
-├── QuartoBook.Rproj              # RStudio project
+├── quartobook.Rproj              # RStudio project
 └── openspec/                     # specs and change history
 ```
