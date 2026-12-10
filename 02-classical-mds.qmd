@@ -5,9 +5,11 @@
 source("_common.R")
 ```
 
-Principal coordinates analysis (PCoA), also known as classical multidimensional scaling or classical MDS, takes $f$ in @eq-mds-goal to be the identity and asks for points whose Euclidean distances equal the dissimilarities. When such points exist, an eigendecomposition finds them in one step [@torgerson1952multidimensional].
+Principal coordinates analysis (PCoA), also called classical multidimensional scaling or classical MDS, is the case of @eq-mds-goal in which $f$ is the identity, so the target is $d_{ij}(\mathbf{X}) = \delta_{ij}$.
 
-The name principal coordinates comes from @gower1966distance, who showed that the method applied to the distances between the rows of a data matrix gives the same answer as principal component analysis (@sec-principal-coordinates).
+Such a configuration exists exactly when the dissimilarities are Euclidean distances. It is then obtained from a single eigendecomposition, without iteration [@torgerson1952multidimensional].
+
+The name principal coordinates is due to @gower1966distance. When the dissimilarities are the Euclidean distances between the rows of a data matrix, the principal coordinates equal the principal component scores of that matrix, up to the sign of each axis (@sec-principal-coordinates).
 
 ## Classical multidimensional scaling {#sec-classical-scaling}
 
