@@ -34,8 +34,10 @@ systemfonts::register_font(
 # Every figure uses ggplot2's classic theme in the colours and typeface of the
 # page. These repeat $book-ink and $book-muted from custom.scss, so change both
 # files together. `ink` also sets the default colour of points, lines and text,
-# but not of ggrepel labels, which get it separately.
+# but not of ggrepel labels, which get it separately. The theme font covers
+# titles and axes only, so text drawn in the plot gets it as a default too.
 book_ink <- "#1a1a1a"
 book_muted <- "#6b6b6b"
 theme_set(theme_classic(base_size = 14, base_family = book_font, ink = book_ink))
+update_geom_defaults(GeomText, aes(family = book_font))
 update_geom_defaults(GeomTextRepel, aes(colour = book_ink, family = book_font))

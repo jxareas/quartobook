@@ -179,6 +179,39 @@ c(squared = -2 * min(fit$eig), cailliez = fit_added$ac)
 
 Adding about `r format(round(fit_added$ac, -1), big.mark = ",")` km to every road distance makes them Euclidean, but it also spreads the information over many more dimensions: the first two now give a fit of only `r round(fit_added$GOF[1], 2)`.
 
+@fig-additive-eigenvalues shows the same thing eigenvalue by eigenvalue.
+
+```{r}
+#| label: fig-additive-eigenvalues
+#| fig-cap: "Each eigenvalue as a share of the sum of their absolute values, for the road distances and with the additive constant. The constant removes the negative eigenvalues, in grey, but spreads the total over many more dimensions."
+#| fig-width: 7
+#| fig-height: 4.5
+shares <- function(eig, label) {
+  data.frame(
+    distances = label,
+    index = seq_along(eig),
+    share = eig / sum(abs(eig)),
+    sign = ifelse(eig < 0, "negative", "positive")
+  )
+}
+
+eigen_shares <- rbind(
+  shares(fit$eig, "Road distances"),
+  shares(fit_added$eig, "With the additive constant")
+)
+
+ggplot(eigen_shares, aes(index, share, fill = sign)) +
+  geom_col(width = 0.7) +
+  geom_hline(yintercept = 0, linewidth = 0.3) +
+  facet_wrap(~distances, ncol = 1) +
+  scale_fill_manual(
+    values = c(positive = book_ink, negative = book_muted),
+    guide = "none"
+  ) +
+  labs(x = "Eigenvalue number", y = "Share") +
+  theme(strip.background = element_blank())
+```
+
 For a map, keeping the original distances and ignoring the negative eigenvalues works better.
 
 ## Principal coordinates and principal components {#sec-principal-coordinates}
@@ -205,3 +238,23 @@ all.equal(abs(unname(principal_coordinates)), abs(unname(principal_components)))
 ```
 
 The two agree up to the sign of each axis.
+
+@fig-iris-pcoa plots the first two principal coordinates. The first one alone separates setosa from the other two species.
+
+```{r}
+#| label: fig-iris-pcoa
+#| fig-cap: "First two principal coordinates of the four flower measurements in `iris`, one point per flower."
+#| fig-width: 7
+#| fig-height: 3.2
+flowers <- data.frame(
+  dim1 = principal_coordinates[, 1],
+  dim2 = principal_coordinates[, 2],
+  species = iris$Species
+)
+
+ggplot(flowers, aes(dim1, dim2, shape = species)) +
+  geom_point(size = 2) +
+  scale_shape_manual(values = c(16, 1, 4)) +
+  coord_equal() +
+  labs(x = "Principal coordinate 1", y = "Principal coordinate 2", shape = "Species")
+```

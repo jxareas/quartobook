@@ -27,6 +27,35 @@ $$ {#eq-stress-1}
 
 Kruskal also offered a rough guide for reading it: 0.20 is poor, 0.10 fair, 0.05 good and 0.025 excellent.
 
+Stress-1 falls as dimensions are added, so it also helps choose $K$. @fig-stress-dimensions fits the road distances of @sec-road-distances in one to five dimensions.
+
+```{r}
+#| label: fig-stress-dimensions
+#| fig-cap: "Stress-1 of ratio MDS of the road distances in one to five dimensions, against Kruskal's guide."
+#| fig-width: 6
+#| fig-height: 4
+by_dimension <- data.frame(dimensions = 1:5)
+by_dimension$stress <- sapply(by_dimension$dimensions, function(k) {
+  smacofSym(eurodist, ndim = k, type = "ratio")$stress
+})
+
+guide <- data.frame(
+  stress = c(0.2, 0.1, 0.05, 0.025),
+  label = c("poor", "fair", "good", "excellent")
+)
+
+ggplot(by_dimension, aes(dimensions, stress)) +
+  geom_hline(data = guide, aes(yintercept = stress), colour = book_muted, linetype = "dotted") +
+  geom_text(
+    data = guide, aes(x = 5.25, y = stress, label = label),
+    colour = book_muted, hjust = 0, vjust = -0.4, size = 4
+  ) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks = 1:5, expand = expansion(add = c(0.3, 1))) +
+  labs(x = "Number of dimensions", y = "Stress-1")
+```
+
 ## SMACOF {#sec-smacof}
 
 Take $\hat{d}_{ij} = \delta_{ij}$ to keep the notation short. Expanding the square in @eq-raw-stress splits stress into three parts:
@@ -60,6 +89,29 @@ $$ {#eq-guttman-transform}
 where $\mathbf{V}^{+}$ is the Moore-Penrose inverse of $\mathbf{V}$. With all weights equal to one, $\mathbf{V}^{+} = n^{-1}\mathbf{H}$, and the update is simply $n^{-1}\mathbf{B}(\mathbf{X}^{(t)})\mathbf{X}^{(t)}$.
 
 No step can raise stress, so repeating the update until stress stops falling reaches a local minimum [@borg2005modern].
+
+@fig-smacof-iterations follows SMACOF on the road distances from a random start, stopping it after one iteration, then after two and so on.
+
+```{r}
+#| label: fig-smacof-iterations
+#| fig-cap: "Stress-1 after each SMACOF iteration on the road distances, from a random start. It never rises: it falls fastest in the first few steps, slows on a plateau, drops again and levels off at 0.072, the value the fit from the classical start reaches in @sec-road-distances-again."
+#| fig-width: 6
+#| fig-height: 3.5
+start <- matrix(rnorm(2 * attr(eurodist, "Size")), ncol = 2)
+
+# smacof warns when it stops at the iteration limit, which is the point here.
+iterations <- data.frame(iteration = 1:70)
+iterations$stress <- sapply(iterations$iteration, function(t) {
+  suppressWarnings(
+    smacofSym(eurodist, ndim = 2, type = "ratio", init = start, itmax = t)$stress
+  )
+})
+
+ggplot(iterations, aes(iteration, stress)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1.5) +
+  labs(x = "Iteration", y = "Stress-1")
+```
 
 ## Road distances again {#sec-road-distances-again}
 

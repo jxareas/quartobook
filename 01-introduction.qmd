@@ -23,13 +23,42 @@ $$
 \end{pmatrix}.
 $$
 
+@fig-distance-matrix shows such a matrix: the road distances between 21 European cities that the later chapters turn into a map.
+
+```{r}
+#| label: fig-distance-matrix
+#| fig-cap: "Road distances between 21 European cities, from white for zero to black for the longest. Cities are ordered by their distance from Lisbon."
+#| fig-width: 7
+#| fig-height: 6.5
+road <- as.matrix(eurodist)
+by_lisbon <- names(sort(road["Lisbon", ]))
+
+road_pairs <- data.frame(
+  from = factor(rep(rownames(road), times = ncol(road)), levels = by_lisbon),
+  to = factor(rep(colnames(road), each = nrow(road)), levels = by_lisbon),
+  km = as.vector(road)
+)
+
+ggplot(road_pairs, aes(from, to, fill = km)) +
+  geom_tile() +
+  scale_fill_gradient(low = "white", high = book_ink, name = "km") +
+  coord_equal() +
+  labs(x = NULL, y = NULL) +
+  theme(
+    axis.text = element_text(size = 10),
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+    axis.line = element_blank(),
+    axis.ticks = element_blank()
+  )
+```
+
 MDS looks for a configuration $\mathbf{X}$, an $n \times K$ matrix whose row $\mathbf{x}_i$ holds the coordinates of object $i$, such that the distances $d_{ij}(\mathbf{X}) = \lVert \mathbf{x}_i - \mathbf{x}_j \rVert$ between its rows match the data:
 
 $$
 d_{ij}(\mathbf{X}) \approx f(\delta_{ij}), \qquad i, j = 1, \dots, n.
 $$ {#eq-mds-goal}
 
-The function $f$ says how strictly the data are taken, and choosing it is what separates the methods in @sec-metric-and-non-metric.
+The function $f$ says how strictly the data are taken, and choosing it is what separates the methods in @sec-types-of-mds.
 
 The number of dimensions $K$ is chosen by the analyst.
 
@@ -118,10 +147,41 @@ ggplot(circles, aes(x, y, linetype = lambda)) +
 
 Other choices weight the dimensions differently, as in the weighted Euclidean distance $d_{ij} = \bigl(\sum_k w_k (x_{ik} - x_{jk})^2\bigr)^{\frac{1}{2}}$, but the rest of this book uses the plain Euclidean distance.
 
-## Metric and non-metric MDS {#sec-metric-and-non-metric}
+## Types of multidimensional scaling {#sec-types-of-mds}
 
 The function $f$ in @eq-mds-goal decides which method applies:
 
 - **Principal coordinates analysis (PCoA)**, also called classical MDS, sets $f(\delta) = \delta$ and finds the configuration in closed form from an eigendecomposition [@torgerson1952multidimensional]. See @sec-classical-mds.
 - **Metric MDS** lets $f$ be a continuous parametric function, such as $f(\delta) = b\,\delta$, and finds the configuration by minimising a loss function called stress. See @sec-metric-mds.
 - **Non-metric MDS** lets $f$ be any increasing function, so that only the order of the dissimilarities matters [@kruskal1964multidimensional]. See @sec-non-metric-mds.
+
+@fig-transformations draws one example of each. Metric MDS comes in two common forms: ratio MDS, a line through the origin, and interval MDS, a line with an intercept.
+
+```{r}
+#| label: fig-transformations
+#| fig-cap: "One transformation $f$ of each kind. The dotted line is the identity. A non-metric transformation only has to rise, so it can be a step function like those fitted in @sec-non-metric-mds."
+#| fig-width: 8
+#| fig-height: 2.8
+delta <- seq(0, 1, by = 0.1)
+step <- c(0, 0.05, 0.05, 0.3, 0.3, 0.45, 0.45, 0.5, 0.8, 0.8, 1)
+
+transformations <- rbind(
+  data.frame(kind = "Classical", delta = delta, f = delta),
+  data.frame(kind = "Metric, ratio", delta = delta, f = 0.6 * delta),
+  data.frame(kind = "Metric, interval", delta = delta, f = 0.3 + 0.6 * delta),
+  data.frame(kind = "Non-metric", delta = delta, f = step)
+)
+transformations$kind <- factor(transformations$kind, levels = unique(transformations$kind))
+non_metric <- transformations$kind == "Non-metric"
+
+ggplot(transformations, aes(delta, f)) +
+  geom_abline(colour = book_muted, linetype = "dotted") +
+  geom_line(data = transformations[!non_metric, ], linewidth = 0.7) +
+  geom_step(data = transformations[non_metric, ], linewidth = 0.7) +
+  facet_wrap(~kind, nrow = 1) +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  scale_x_continuous(breaks = c(0, 0.5, 1)) +
+  scale_y_continuous(breaks = c(0, 0.5, 1)) +
+  labs(x = expression(delta), y = expression(f(delta))) +
+  theme(strip.background = element_blank())
+```
