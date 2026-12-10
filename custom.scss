@@ -72,11 +72,11 @@ body {
   text-decoration-color: $book-ink;
 }
 
-// Cormorant defaults to old-style numerals, where a "1" looks like an "i".
-// A book full of figures, sections and statistics reads better with lining
-// numerals, and tables also line their digits up in columns.
+// Cormorant's old-style numerals rise and fall like lowercase letters, as in
+// a printed book. Tables switch to lining numerals of equal width so their
+// digits line up in columns.
 body {
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: oldstyle-nums;
 }
 
 table {
