@@ -9,7 +9,7 @@ A [Quarto](https://quarto.org) book template for R and Python. Copy it, replace 
 - A Python chapter that runs through Jupyter, with no R involved.
 - Stored execution results in `_freeze/`, so the book can be rebuilt without running R or Python again.
 - Numbered equations, definitions, theorems and figures, links between chapters and sections, citations from `references.bib` and callout boxes, all shown in five sample chapters on multidimensional scaling.
-- Figures in ggplot2's classic theme for R and plotnine's for Python, set once and drawn in the colours of the page.
+- Figures in ggplot2's classic theme for R and plotnine's for Python, set once and drawn in the colours of the page, plus a muted three-colour palette, `book_groups`, for telling groups apart.
 - An editorial black, white and grey theme with Cormorant Garamond and Fira Code, defined in one file, `custom.scss`. Figures use Cormorant Garamond too.
 
 ## Prerequisites

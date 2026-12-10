@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Figure style
-Figures SHALL have a classic look that matches the page: a white background and axis lines without grid lines, with marks and text in the ink colour and grey for secondary marks, and text set in Cormorant Garamond from font files kept in the repository. Figures made with R and with Python SHALL share this look. Figures that show an MDS configuration SHALL use the same scale on both axes, so that distances on the page are not stretched. Colour SHALL appear in a figure only when colour is what the data is about, as in the colour similarity example, where each point is drawn in the colour it stands for.
+Figures SHALL have a classic look that matches the page: a white background and axis lines without grid lines, with marks and text in the ink colour and grey for secondary marks, and text set in Cormorant Garamond from font files kept in the repository. Figures made with R and with Python SHALL share this look. Figures that show an MDS configuration SHALL use the same scale on both axes, so that distances on the page are not stretched. Colour SHALL appear in a figure only when it carries information: when colour is what the data is about, as in the colour similarity example, where each point is drawn in the colour it stands for, or to tell up to three groups apart. Groups SHALL take their colours from one muted palette defined in the shared R setup, checked for colour-blind separation and contrast on white, and SHALL also differ in a second cue such as shape.
 
 #### Scenario: Viewing a figure
-- **WHEN** a reader views any figure other than the colour similarity figure
+- **WHEN** a reader views any figure other than the colour similarity figure and figures of groups
 - **THEN** it has a white background, axis lines and no grid lines, and its marks and labels are ink or grey
+
+#### Scenario: Telling groups apart
+- **WHEN** a reader views the iris principal coordinates figure in the Principal coordinates analysis chapter
+- **THEN** each species has its own colour from the shared palette and its own point shape, so the species can be told apart without colour
 
 #### Scenario: Comparing R and Python figures
 - **WHEN** a reader compares the map in the Applied MDS in Python chapter with the map in the Metric MDS chapter

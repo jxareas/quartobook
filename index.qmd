@@ -9,7 +9,7 @@ Together they show how a finished book looks and how to use the features a book 
 - @sec-introduction defines dissimilarities and distances, with numbered definitions, an equation and figures.
 - @sec-classical-mds rebuilds a map of Europe from road distances, with a theorem and its proof, matrices and printed output.
 - @sec-metric-mds fits the same map by minimising stress, with a multi-line derivation, citations and a Shepard diagram.
-- @sec-non-metric-mds uses only the order of the data, with a piecewise definition, folded code and the one figure in colour.
+- @sec-non-metric-mds uses only the order of the data, with a piecewise definition, folded code and a figure drawn in the colours it measures.
 - @sec-python repeats the classical solution in Python through Jupyter, with links back to the equations of @sec-classical-mds and no R involved.
 
 Delete or rewrite them when you start your own book. The README lists the files to edit.

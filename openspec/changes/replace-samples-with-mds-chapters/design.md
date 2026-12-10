@@ -68,7 +68,10 @@ Maps of MDS configurations use `coord_equal()` in both R and plotnine, because a
 MDS fixes a configuration only up to rotation and reflection, and the sign of each eigenvector depends on the linear algebra library R or NumPy was built with. SMACOF and scikit-learn configurations are first rotated to their principal axes. Every map then flips the sign of an axis when needed so that Stockholm is above Rome and Lisbon is left of Athens. The flips are worked out from the fitted coordinates, not hardcoded, so the map is the right way round on any machine. The Python chapter applies the same rule, which is what lets its classical coordinates match the R chapter's.
 
 ### Ekman colour figure
-This is the only figure in colour. Each point is filled with an approximate display colour for its wavelength, worked out by a short helper that interpolates between the hues of the visible spectrum. Points have a thin ink outline so the yellows stay visible on white. The helper's chunk uses `code-fold: true`, so it does not interrupt the text but readers can open it.
+This figure is in colour because colour is its subject. Each point is filled with an approximate display colour for its wavelength, worked out by a short helper that interpolates between the hues of the visible spectrum. Points have a thin ink outline so the yellows stay visible on white. The helper's chunk uses `code-fold: true`, so it does not interrupt the text but readers can open it.
+
+### Colour for groups
+Shapes alone made the three iris species hard to tell apart, so figures may also use colour to separate up to three groups. `_common.R` defines `book_groups`: deep blue `#1c5c9c`, burnt orange `#cc6a28` and teal `#16917a`. They are muted to suit the editorial look but saturated enough not to read as grey. A palette validator, run with every pair in play as a scatter plot needs, passes all of its checks for them: the worst pair is ΔE 10.2 under simulated red-green colour blindness and 18.5 under normal vision, and each colour has at least 3:1 contrast on white. Groups that overlap get the two most different colours, blue and orange. Points keep a distinct shape per group and a thin white edge, so the figure reads in print and where points overlap.
 
 Alternatives considered:
 - **`photobiology::w_length2rgb()`.** More accurate, but a large dependency for one figure.
