@@ -257,9 +257,9 @@ flowers <- data.frame(
 ggplot(flowers, aes(dim1, dim2, fill = species, shape = species)) +
   geom_point(size = 2.4, colour = "white", stroke = 0.4) +
   scale_fill_manual(values = c(
-    setosa = book_groups[["teal"]],
-    versicolor = book_groups[["blue"]],
-    virginica = book_groups[["orange"]]
+    setosa = book_groups[["brick"]],
+    versicolor = book_groups[["coffee"]],
+    virginica = book_groups[["ochre"]]
   )) +
   scale_shape_manual(values = c(setosa = 21, versicolor = 24, virginica = 22)) +
   coord_equal() +
