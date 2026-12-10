@@ -4,3 +4,111 @@
 #| include: false
 source("_common.R")
 ```
+
+Classical MDS fits scalar products, not distances, and it has no way to give some pairs more weight than others or to leave missing pairs out. Metric MDS fits the distances directly by minimising a loss function called stress. The SMACOF algorithm minimises it with a simple update that never makes the fit worse [@deleeuw1977convex; @deleeuw2009smacof].
+
+## Stress {#sec-stress}
+
+Let $\hat{d}_{ij} = f(\delta_{ij})$ be the transformed dissimilarities, such as $\hat{d}_{ij} = b\,\delta_{ij}$ for ratio MDS, and let $w_{ij} \ge 0$ be weights, with $w_{ij} = 0$ for a missing pair. Raw stress adds up the squared differences between the transformed dissimilarities and the distances of the configuration:
+
+$$
+\sigma_r(\mathbf{X}) = \sum_{i<j} w_{ij} \left( \hat{d}_{ij} - d_{ij}(\mathbf{X}) \right)^2.
+$$ {#eq-raw-stress}
+
+Raw stress grows with the scale of the data, so it says little on its own. @kruskal1964multidimensional divided by the sum of squared distances to get Stress-1, which does not depend on the units:
+
+$$
+\sigma_1(\mathbf{X}) = \sqrt{\frac{\sum_{i<j} \left( \hat{d}_{ij} - d_{ij}(\mathbf{X}) \right)^2}{\sum_{i<j} d_{ij}^2(\mathbf{X})}}.
+$$ {#eq-stress-1}
+
+Kruskal also offered a rough guide for reading it: 0.20 is poor, 0.10 fair, 0.05 good and 0.025 excellent.
+
+## SMACOF {#sec-smacof}
+
+Take $\hat{d}_{ij} = \delta_{ij}$ to keep the notation short. Expanding the square in @eq-raw-stress splits stress into three parts:
+
+$$
+\begin{aligned}
+\sigma(\mathbf{X})
+&= \sum_{i<j} w_{ij}\,\delta_{ij}^2
+ + \sum_{i<j} w_{ij}\, d_{ij}^2(\mathbf{X})
+ - 2 \sum_{i<j} w_{ij}\,\delta_{ij}\, d_{ij}(\mathbf{X}) \\
+&= \eta_\delta^2
+ + \operatorname{tr}\left(\mathbf{X}^\top \mathbf{V} \mathbf{X}\right)
+ - 2 \operatorname{tr}\left(\mathbf{X}^\top \mathbf{B}(\mathbf{X}) \mathbf{X}\right).
+\end{aligned}
+$$ {#eq-stress-decomposition}
+
+The first term does not depend on $\mathbf{X}$. In the second, $\mathbf{V}$ has off-diagonal elements $-w_{ij}$ and rows that sum to zero. In the third, $\mathbf{B}(\mathbf{X})$ has off-diagonal elements $-w_{ij}\delta_{ij} / d_{ij}(\mathbf{X})$ (zero when $d_{ij}(\mathbf{X}) = 0$) and rows that also sum to zero.
+
+The last term is the hard one, because it depends on $\mathbf{X}$ through the distances. The Cauchy-Schwarz inequality bounds it for any other configuration $\mathbf{Y}$, which gives a function that lies above stress everywhere and touches it at $\mathbf{X} = \mathbf{Y}$:
+
+$$
+\sigma(\mathbf{X}) \le \tau(\mathbf{X}, \mathbf{Y}) = \eta_\delta^2 + \operatorname{tr}\left(\mathbf{X}^\top \mathbf{V} \mathbf{X}\right) - 2 \operatorname{tr}\left(\mathbf{X}^\top \mathbf{B}(\mathbf{Y}) \mathbf{Y}\right).
+$$
+
+The bound $\tau$ is quadratic in $\mathbf{X}$, so its minimum has a closed form, the Guttman transform [@guttman1968general]:
+
+$$
+\mathbf{X}^{(t+1)} = \mathbf{V}^{+} \mathbf{B}\bigl(\mathbf{X}^{(t)}\bigr)\, \mathbf{X}^{(t)},
+$$ {#eq-guttman-transform}
+
+where $\mathbf{V}^{+}$ is the Moore-Penrose inverse of $\mathbf{V}$. With all weights equal to one, $\mathbf{V}^{+} = n^{-1}\mathbf{H}$, and the update is simply $n^{-1}\mathbf{B}(\mathbf{X}^{(t)})\mathbf{X}^{(t)}$. No step can raise stress, so repeating the update until stress stops falling reaches a local minimum [@borg2005modern].
+
+## Road distances again {#sec-road-distances-again}
+
+The `smacof` package fits the road distances of @sec-road-distances with ratio MDS. It starts from the classical solution, and `principal = TRUE` rotates the result to its principal axes:
+
+```{r}
+fit <- smacofSym(eurodist, ndim = 2, type = "ratio", principal = TRUE)
+fit
+```
+
+A Stress-1 of `r round(fit$stress, 3)` is between good and fair on Kruskal's scale. `smacof` scales the transformed dissimilarities $\hat{d}_{ij}$ so that their squares sum to $n(n-1)/2$, so the coordinates are no longer in kilometres. The map in @fig-smacof-map uses the same orientation rule as @sec-classical-mds.
+
+```{r}
+orient <- function(conf) {
+  if (conf["Stockholm", 2] < conf["Rome", 2]) conf[, 2] <- -conf[, 2]
+  if (conf["Lisbon", 1] > conf["Athens", 1]) conf[, 1] <- -conf[, 1]
+  conf
+}
+
+conf <- orient(fit$conf)
+cities <- data.frame(city = rownames(conf), x = conf[, 1], y = conf[, 2])
+```
+
+```{r}
+#| label: fig-smacof-map
+#| fig-cap: "Metric SMACOF solution for the road distances. It is close to the classical map, but its coordinates are in the rescaled units that smacof fits in."
+#| fig-width: 7
+#| fig-height: 5.5
+ggplot(cities, aes(x, y, label = city)) +
+  geom_point(size = 1.8) +
+  geom_text_repel(
+    size = 3.6, seed = 2026,
+    min.segment.length = 0.3, segment.colour = book_muted
+  ) +
+  coord_equal() +
+  labs(x = "Dimension 1", y = "Dimension 2")
+```
+
+A Shepard diagram plots the distances on the map against the dissimilarities. The points show how far each pair is from a perfect fit, and the line shows the fitted transformation $f$, which for ratio MDS is a straight line through the origin.
+
+```{r}
+#| label: fig-smacof-shepard
+#| fig-cap: "Shepard diagram of the metric fit. Grey points are pairs of cities and the line is the fitted ratio transformation."
+#| fig-width: 6
+#| fig-height: 4.5
+shepard <- data.frame(
+  dissimilarity = as.vector(fit$delta),
+  distance = as.vector(fit$confdist),
+  fitted = as.vector(fit$dhat)
+)
+
+ggplot(shepard, aes(dissimilarity, distance)) +
+  geom_point(colour = book_muted, size = 1.2, alpha = 0.7) +
+  geom_line(aes(y = fitted), linewidth = 0.6) +
+  labs(x = "Road distance (km)", y = "Distance on the map")
+```
+
+Most pairs sit close to the line. The spread around it is the part of the road distances that no flat map can show, the same misfit that appears as negative eigenvalues in @fig-eigenvalues.
