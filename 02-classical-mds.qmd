@@ -44,7 +44,7 @@ Let $\boldsymbol{\Delta}$ be an $n \times n$ matrix of dissimilarities (@def-dis
 :::
 
 ::: {.proof}
-Suppose $\mathbf{B}$ is positive semidefinite of rank $K$. Write $\mathbf{B} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$, where $\boldsymbol{\Lambda}$ holds the $K$ positive eigenvalues and $\mathbf{V}$ the matching unit eigenvectors, and set $\mathbf{X} = \mathbf{V}\boldsymbol{\Lambda}^{1/2}$. Then $\mathbf{X}\mathbf{X}^\top = \mathbf{B}$, so $b_{ij} = \mathbf{x}_i^\top \mathbf{x}_j$ and
+Suppose $\mathbf{B}$ is positive semidefinite of rank $K$. Write $\mathbf{B} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^\top$, where $\boldsymbol{\Lambda}$ holds the $K$ positive eigenvalues and $\mathbf{V}$ the matching unit eigenvectors, and set $\mathbf{X} = \mathbf{V}\boldsymbol{\Lambda}^{\frac{1}{2}}$. Then $\mathbf{X}\mathbf{X}^\top = \mathbf{B}$, so $b_{ij} = \mathbf{x}_i^\top \mathbf{x}_j$ and
 
 $$
 \begin{aligned}
@@ -67,7 +67,7 @@ The proof is also the algorithm:
 3. Keep the $K$ largest eigenvalues in $\boldsymbol{\Lambda}_K$ and their eigenvectors in $\mathbf{V}_K$, and set
 
 $$
-\mathbf{X} = \mathbf{V}_K \boldsymbol{\Lambda}_K^{1/2}.
+\mathbf{X} = \mathbf{V}_K \boldsymbol{\Lambda}_K^{\frac{1}{2}}.
 $$ {#eq-classical-solution}
 
 When $\mathbf{B}$ has more than $K$ positive eigenvalues, or some negative ones, @eq-classical-solution is still the best $K$-dimensional answer in the sense that its scalar products $\hat{\mathbf{B}} = \mathbf{X}\mathbf{X}^\top$ minimise $\operatorname{tr}\bigl((\mathbf{B} - \hat{\mathbf{B}})^2\bigr)$ [@mardia1979multivariate].
@@ -111,7 +111,13 @@ ggplot(eigenvalues, aes(index, value, fill = sign)) +
 By @thm-young-householder, the negative eigenvalues mean that no set of points, in any number of dimensions, has straight-line distances equal to the road distances. Roads bend around mountains and seas, so their lengths break the geometry of a flat map.
 :::
 
-The two largest eigenvalues still dominate. A common measure of fit divides the sum of the $K$ eigenvalues kept by the sum of the absolute values of all of them, $\sum_{k \le K} \lambda_k / \sum_{k} \lvert \lambda_k \rvert$, which here is `r round(fit$GOF[1], 2)`. Dividing by the sum of the positive eigenvalues instead gives `r round(fit$GOF[2], 2)`.
+The two largest eigenvalues still dominate. A common measure of fit divides the sum of the $K$ eigenvalues kept by the sum of the absolute values of all of them:
+
+$$
+\frac{\sum_{k=1}^{K} \lambda_k}{\sum_{k=1}^{n} \lvert \lambda_k \rvert}.
+$$
+
+Here it is `r round(fit$GOF[1], 2)`. Dividing by the sum of the positive eigenvalues instead gives `r round(fit$GOF[2], 2)`.
 
 MDS fixes a configuration only up to rotation and reflection, and the sign of each eigenvector depends on the linear algebra library R was built with.
 
@@ -162,7 +168,7 @@ $$
 \end{cases}
 $$ {#eq-additive-constant}
 
-This adds $\tfrac{c}{2}\mathbf{H}$ to $\mathbf{B}$, which raises every eigenvalue except the zero one by $c/2$, so the smallest $c$ that makes $\mathbf{B}$ positive semidefinite is $-2\lambda_n$.
+This adds $\tfrac{c}{2}\mathbf{H}$ to $\mathbf{B}$, which raises every eigenvalue except the zero one by $\frac{c}{2}$, so the smallest $c$ that makes $\mathbf{B}$ positive semidefinite is $-2\lambda_n$.
 
 @cailliez1983additive solved the harder problem of adding a constant to the dissimilarities themselves, and `cmdscale(add = TRUE)` uses that solution:
 

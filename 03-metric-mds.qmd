@@ -43,7 +43,7 @@ $$
 \end{aligned}
 $$ {#eq-stress-decomposition}
 
-The first term does not depend on $\mathbf{X}$. In the second, $\mathbf{V}$ has off-diagonal elements $-w_{ij}$ and rows that sum to zero. In the third, $\mathbf{B}(\mathbf{X})$ has off-diagonal elements $-w_{ij}\delta_{ij} / d_{ij}(\mathbf{X})$ (zero when $d_{ij}(\mathbf{X}) = 0$) and rows that also sum to zero.
+The first term does not depend on $\mathbf{X}$. In the second, $\mathbf{V}$ has off-diagonal elements $-w_{ij}$ and rows that sum to zero. In the third, $\mathbf{B}(\mathbf{X})$ has off-diagonal elements $-\frac{w_{ij}\delta_{ij}}{d_{ij}(\mathbf{X})}$ (zero when $d_{ij}(\mathbf{X}) = 0$) and rows that also sum to zero.
 
 The last term is the hard one, because it depends on $\mathbf{X}$ through the distances. The Cauchy-Schwarz inequality bounds it for any other configuration $\mathbf{Y}$, which gives a function that lies above stress everywhere and touches it at $\mathbf{X} = \mathbf{Y}$:
 
@@ -72,7 +72,7 @@ fit
 
 A Stress-1 of `r round(fit$stress, 3)` is between good and fair on Kruskal's scale.
 
-`smacof` scales the transformed dissimilarities $\hat{d}_{ij}$ so that their squares sum to $n(n-1)/2$, so the coordinates are no longer in kilometres.
+`smacof` scales the transformed dissimilarities $\hat{d}_{ij}$ so that their squares sum to $\frac{n(n-1)}{2}$, so the coordinates are no longer in kilometres.
 
 The map in @fig-smacof-map uses the same orientation rule as @sec-classical-mds.
 
