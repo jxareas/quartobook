@@ -2,7 +2,7 @@
 
 The repository holds a placeholder README, `.gitignore`, `.gitattributes` and the OpenSpec and agent setup. There is no Quarto content yet. See proposal.md for why the template exists.
 
-The sample chapters, the Boston housing dataset (506 rows, 13 columns, the ISLR2 version) and the Wilkinson-Rogers notation image are adapted from [jxareas/rapidbook](https://github.com/jxareas/rapidbook). That text has small errors that are fixed while adapting it: a missing space in "For instance,plot", stray `<br>` tags, a `## Histogram` heading that should be one level lower, a mention of vectors being covered in "Chapter 2", "12 variables" where the data has 12 predictors plus the response, and an `align` environment nested inside `$$`.
+The sample chapters and the Boston housing dataset (506 rows, 13 columns, the ISLR2 version) are adapted from [jxareas/rapidbook](https://github.com/jxareas/rapidbook). That text has small errors that are fixed while adapting it: a missing space in "For instance,plot", stray `<br>` tags, a `## Histogram` heading that should be one level lower, a mention of vectors being covered in "Chapter 2", "12 variables" where the data has 12 predictors plus the response and an `align` environment nested inside `$$`. Its Linear Regression chapter also ends with an image captioned as Wilkinson-Rogers notation that actually shows a table of `lmer` mixed-effects syntax from a published paper. That section and the image are left out, and the notation is cited in the text instead.
 
 Target versions are Quarto 1.10, R 4.6 and Python 3.14. Rendering also needs the R packages `knitr` and `rmarkdown` and Python's Jupyter, which are often missing even when R and Python are installed, so the task list checks for them first.
 
@@ -49,11 +49,11 @@ Python packages are listed in `requirements.txt` (`jupyter`, `pandas`, `matplotl
 ### Theme: Bootstrap `cosmo` plus `custom.scss`
 `format: html: theme: [cosmo, custom.scss]`. `custom.scss` imports Lato, Poppins and DM Mono from Google Fonts and sets `$primary: #4E11A8`, `$link-color: $primary` and the three font-family variables, each with a system fallback stack. `cosmo` is a plain light base that doesn't fight the purple. Setting fonts through `mainfont` in YAML was rejected: it can't load web fonts and would split branding between two files.
 
-### Numbered chapter files, `datasets/` and `assets/`
-Chapter files carry numeric prefixes (`01-introduction-r.qmd` and so on), data lives in `datasets/` and images in `assets/`. Chapter order comes from the `chapters:` list in `_quarto.yml`, so the prefixes don't control the book. They keep files sorted in editors and file explorers in the same order the reader sees them. Quarto's default of unprefixed names was rejected because the file list and the book order drift apart as chapters are added.
+### Numbered chapter files and `datasets/`
+Chapter files carry numeric prefixes (`01-introduction-r.qmd` and so on) and data lives in `datasets/`. Chapter order comes from the `chapters:` list in `_quarto.yml`, so the prefixes don't control the book. They keep files sorted in editors and file explorers in the same order the reader sees them. Quarto's default of unprefixed names was rejected because the file list and the book order drift apart as chapters are added.
 
 ### Demonstrate cross-references, citations and callouts in the sample chapters
-- **Figures:** the plots in chapter 2 and the Wilkinson-Rogers image get `fig-` labels and captions. The text refers to at least one of them with `@fig-...`.
+- **Figures:** the plots get `fig-` labels and captions. The text refers to at least one of them with `@fig-...`.
 - **Equations:** the linear model equation gets `{#eq-linear-model}` and is referenced later in chapter 3. The `align` wrapper is removed, because a single line doesn't need it and nesting it inside `$$` breaks in LaTeX.
 - **Sections:** the chapter 3 sections get `{#sec-...}` IDs, and multiple regression refers back to `@sec-simple-linear-regression`. Chapter 1's mention of vectors links to a vectors section in the same chapter.
 - **Citations:** `references.bib` holds Wilkinson (2005) *The Grammar of Graphics*, Wickham (2016) *ggplot2*, Harrison and Rubinfeld (1978) for the Boston data, Wilkinson and Rogers (1973) for the notation, and James et al. (2021) *An Introduction to Statistical Learning*, which the chapter 3 walkthrough follows.
@@ -71,7 +71,7 @@ Add `text eol=lf` rules for `*.qmd`, `*.yml`, `*.yaml`, `*.scss`, `*.css`, `*.bi
 - [`_freeze/` can fall out of date if someone commits a chapter change without rendering it] → The README says to render before committing. The future CI change can fail when frozen results are stale.
 - [Python 3.14 is recent, and a package may not have a wheel for it yet] → `pandas` and `matplotlib` publish 3.14 wheels. If a package an adopter adds has none, the README suggests a virtual environment with Python 3.13.
 - [The Jupyter kernel `python3` may not be registered] → Installing `jupyter` installs `ipykernel`, which provides `python3`. The task list checks this with `quarto check jupyter`.
-- [Bundled images and data make the repository larger] → The dataset is about 32 KB and the image is one PNG, which is acceptable for a template.
+- [Bundled data makes the repository larger] → The dataset is about 32 KB, which is acceptable for a template.
 
 ## Migration Plan
 

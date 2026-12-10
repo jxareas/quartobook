@@ -26,11 +26,11 @@ The book SHALL include a Descriptive Statistics chapter that summarises the buil
 - **THEN** the dataset preview, structure and summary are printed, and all six plots are shown
 
 ### Requirement: Linear Regression chapter
-The book SHALL include a Linear Regression chapter that defines the linear model, fits simple, polynomial and multiple regression models to the Boston housing dataset shipped with the template, plots the simple and polynomial fits and shows the Wilkinson-Rogers notation table as an image.
+The book SHALL include a Linear Regression chapter that defines the linear model, fits simple, polynomial and multiple regression models to the Boston housing dataset shipped with the template, plots the simple and polynomial fits and explains the formula shorthand used for multiple regression.
 
 #### Scenario: Reading the chapter
 - **WHEN** a reader opens the Linear Regression chapter
-- **THEN** the model summaries are printed, both fitted-line plots are shown and the notation image is displayed
+- **THEN** the model summaries are printed and both fitted-line plots are shown
 
 #### Scenario: Dataset ships with the template
 - **WHEN** an adopter clones the repository with no network access

@@ -18,13 +18,13 @@
 
 ## 4. Content
 
-The sample text, dataset and image are adapted from the `master` branch of https://github.com/jxareas/rapidbook.
+The sample text and dataset are adapted from the `master` branch of https://github.com/jxareas/rapidbook.
 
-- [ ] 4.1 Download `datasets/Boston.csv` and `assets/wilkinson-rogers.png` from that repository into the same paths here, and verify that the CSV has 506 data rows and 13 columns and the PNG opens
+- [ ] 4.1 Download `datasets/Boston.csv` from that repository into the same path here, and verify that it has 506 data rows and 13 columns
 - [ ] 4.2 Write `index.qmd` as the unnumbered Preface explaining what QuartoBook is and that the samples are meant to be replaced, and verify that `quarto render index.qmd` succeeds
 - [ ] 4.3 Write `01-introduction-r.qmd` from the sample Introduction to R chapter: add the hidden `_common.R` chunk, convert chunk options to `#|` comments, remove the `<br>` tags, fix "For instance,plot", give the vectors part a `sec-` ID and replace the "Chapter 2" mention with a reference to it. Verify that `quarto render 01-introduction-r.qmd` succeeds and shows the scatter plot
 - [ ] 4.4 Write `02-descriptive-statistics.qmd` from the sample Descriptive Statistics chapter: add the hidden setup chunk, demote "Histogram" to `###`, give every plot a `fig-` label and caption, reference at least one figure in the text, cite Wilkinson (2005) and Wickham (2016), and turn the closing "this is just a template" line into a callout. Verify that `quarto render 02-descriptive-statistics.qmd` succeeds and shows six numbered figures
-- [ ] 4.5 Write `03-linear-regression.qmd` from the sample Linear Regression chapter: add the hidden setup chunk, remove the `align` wrapper and label the model equation `eq-linear-model`, add `sec-` IDs and a back-reference from multiple regression to simple regression, label the notation image `fig-wilkinson-rogers`, correct "12 variables" to 12 predictors, and cite Harrison and Rubinfeld (1978), Wilkinson and Rogers (1973) and James et al. (2021). Verify that `quarto render 03-linear-regression.qmd` succeeds with the equation and figure numbered
+- [ ] 4.5 Write `03-linear-regression.qmd` from the sample Linear Regression chapter: add the hidden setup chunk, remove the `align` wrapper and label the model equation `eq-linear-model`, add `sec-` IDs and a back-reference from multiple regression to simple regression, drop the mislabelled notation image and its section, label both fitted-line plots with `fig-` IDs, correct "12 variables" to 12 predictors, and cite Harrison and Rubinfeld (1978), Wilkinson and Rogers (1973) and James et al. (2021). Verify that `quarto render 03-linear-regression.qmd` succeeds with the equation and both figures numbered
 - [ ] 4.6 Write `04-python.qmd` with `jupyter: python3` in its front matter: load `datasets/Boston.csv` with pandas, print `describe()` and plot `medv` against `lstat` with matplotlib. Verify that `quarto render 04-python.qmd` succeeds and the plot appears
 
 ## 5. Whole-book checks
